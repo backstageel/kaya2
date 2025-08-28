@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOSTMOZ - Configurações</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+    </button>
+    
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <img src="../assets/img/logo.png" alt="HOSTMOZ Logo" class="img-fluid">
+        </div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="dashboard.html">
+                    <i class="bi bi-house-door"></i> Início
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="contas.html">
+                    <i class="bi bi-wallet2"></i> Minhas Contas
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="notificacoes.html">
+                    <i class="bi bi-bell"></i> Notificações
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="reservas.html">
+                    <i class="bi bi-calendar-check"></i> Reservas
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="manutencao.html">
+                    <i class="bi bi-tools"></i> Manutenção
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="documentos.html">
+                    <i class="bi bi-file-earmark-text"></i> Documentos
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="comunicacao.html">
+                    <i class="bi bi-chat-dots"></i> Comunicação
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a class="nav-link active" href="configuracoes.html">
+                <i class="bi bi-gear"></i> Configurações
+            </a>
+            <a class="nav-link" href="../public/login.html">
+                <i class="bi bi-box-arrow-left"></i> Sair
+            </a>
+        </div>
+    </div>
+    
+    <!-- Mobile Bottom Navbar -->
+    <div class="mobile-navbar">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="bi bi-house-door"></i>
+                        <span>Início</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="nav-link" href="contas.html">
+                        <i class="bi bi-wallet2"></i>
+                        <span>Contas</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="nav-link" href="notificacoes.html">
+                        <i class="bi bi-bell"></i>
+                        <span>Avisos</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="nav-link" href="reservas.html">
+                        <i class="bi bi-calendar-check"></i>
+                        <span>Reservas</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="nav-link active" href="#" id="mobileMore">
+                        <i class="bi bi-three-dots"></i>
+                        <span>Mais</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Content Header -->
+        <div class="content-header">
+            <h1 class="h3 mb-0">Configurações</h1>
+            <div class="user-dropdown dropdown">
+                <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="user-avatar">JD</div>
+                    <div>
+                        <div class="fw-bold">João da Silva</div>
+                        <div class="small text-muted">Apto 101 - Bloco A</div>
+                    </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                    <li><a class="dropdown-item" href="perfil.html"><i class="bi bi-person me-2"></i> Meu Perfil</a></li>
+                    <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear me-2"></i> Configurações</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="../public/login.html"><i class="bi bi-box-arrow-left me-2"></i> Sair</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Settings Content -->
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex flex-column align-items-center text-center mb-4">
+                            <div class="user-avatar mb-3" style="width: 100px; height: 100px; font-size: 2.5rem;">JD</div>
+                            <h5 class="mb-0">João da Silva</h5>
+                            <p class="text-muted">Apto 101 - Bloco A</p>
+                            <button class="btn btn-sm btn-outline-primary">Alterar Foto</button>
+                        </div>
+                        <ul class="nav flex-column nav-pills">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#profile" data-bs-toggle="pill">
+                                    <i class="bi bi-person me-2"></i> Perfil
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#security" data-bs-toggle="pill">
+                                    <i class="bi bi-shield-lock me-2"></i> Segurança
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#notifications" data-bs-toggle="pill">
+                                    <i class="bi bi-bell me-2"></i> Notificações
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#payment" data-bs-toggle="pill">
+                                    <i class="bi bi-credit-card me-2"></i> Pagamentos
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#privacy" data-bs-toggle="pill">
+                                    <i class="bi bi-lock me-2"></i> Privacidade
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#appearance" data-bs-toggle="pill">
+                                    <i class="bi bi-palette me-2"></i> Aparência
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-9 mb-4">
+                <div class="tab-content">
+                    <!-- Profile Tab -->
+                    <div class="tab-pane fade show active" id="profile">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Informações Pessoais</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="firstName" class="form-label">Nome</label>
+                                            <input type="text" class="form-control" id="firstName" value="João">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="lastName" class="form-label">Sobrenome</label>
+                                            <input type="text" class="form-control" id="lastName" value="da Silva">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="email" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="email" value="joao.silva@email.com">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="phone" class="form-label">Telefone</label>
+                                            <input type="tel" class="form-control" id="phone" value="(11) 98765-4321">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="cpf" class="form-label">CPF</label>
+                                            <input type="text" class="form-control" id="cpf" value="123.456.789-00">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="birthdate" class="form-label">Data de Nascimento</label>
+                                            <input type="date" class="form-control" id="birthdate" value="1985-05-15">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Endereço Completo</label>
+                                        <input type="text" class="form-control" id="address" value="Apto 101 - Bloco A, Condomínio Residencial HOSTMOZ">
+                                    </div>
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Informações do Veículo</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="carModel" class="form-label">Modelo</label>
+                                            <input type="text" class="form-control" id="carModel" value="Honda Civic">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="carPlate" class="form-label">Placa</label>
+                                            <input type="text" class="form-control" id="carPlate" value="ABC-1234">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="carColor" class="form-label">Cor</label>
+                                            <input type="text" class="form-control" id="carColor" value="Prata">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="carYear" class="form-label">Ano</label>
+                                            <input type="text" class="form-control" id="carYear" value="2020">
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Tab -->
+                    <div class="tab-pane fade" id="security">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Alterar Senha</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="currentPassword" class="form-label">Senha Atual</label>
+                                        <input type="password" class="form-control" id="currentPassword">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="newPassword" class="form-label">Nova Senha</label>
+                                        <input type="password" class="form-control" id="newPassword">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="confirmPassword" class="form-label">Confirmar Nova Senha</label>
+                                        <input type="password" class="form-control" id="confirmPassword">
+                                    </div>
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary">Alterar Senha</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Autenticação de Dois Fatores</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="twoFactorAuth">
+                                    <label class="form-check-label" for="twoFactorAuth">Ativar autenticação de dois fatores</label>
+                                </div>
+                                <p class="text-muted">A autenticação de dois fatores adiciona uma camada extra de segurança à sua conta. Além da senha, você precisará fornecer um código enviado para seu telefone.</p>
+                                <button class="btn btn-outline-primary" disabled>Configurar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Sessões Ativas</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group">
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Chrome - Windows</h6>
+                                                <small class="text-muted">São Paulo, Brasil • Ativo agora</small>
+                                            </div>
+                                            <span class="badge bg-success">Atual</span>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Safari - iPhone</h6>
+                                                <small class="text-muted">São Paulo, Brasil • Último acesso: 10/03/2023</small>
+                                            </div>
+                                            <button class="btn btn-sm btn-outline-danger">Encerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-outline-danger">Encerrar Todas as Sessões</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notifications Tab -->
+                    <div class="tab-pane fade" id="notifications">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Preferências de Notificação</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <h6 class="mb-3">Canais de Notificação</h6>
+                                    <div class="mb-4">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="emailNotif" checked>
+                                            <label class="form-check-label" for="emailNotif">Email</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="smsNotif" checked>
+                                            <label class="form-check-label" for="smsNotif">SMS</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="pushNotif" checked>
+                                            <label class="form-check-label" for="pushNotif">Notificações Push</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="whatsappNotif">
+                                            <label class="form-check-label" for="whatsappNotif">WhatsApp</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3">Tipos de Notificações</h6>
+                                    <div class="mb-4">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="adminNotif" checked>
+                                            <label class="form-check-label" for="adminNotif">Comunicados da Administração</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="maintenanceNotif" checked>
+                                            <label class="form-check-label" for="maintenanceNotif">Manutenções</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="financialNotif" checked>
+                                            <label class="form-check-label" for="financialNotif">Financeiro</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="reservationNotif" checked>
+                                            <label class="form-check-label" for="reservationNotif">Reservas</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="visitorNotif" checked>
+                                            <label class="form-check-label" for="visitorNotif">Visitantes</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="packageNotif" checked>
+                                            <label class="form-check-label" for="packageNotif">Encomendas</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3">Frequência de Notificações</h6>
+                                    <div class="mb-4">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="notifFrequency" id="notifImmediate" checked>
+                                            <label class="form-check-label" for="notifImmediate">
+                                                Imediatamente
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="notifFrequency" id="notifDaily">
+                                            <label class="form-check-label" for="notifDaily">
+                                                Resumo diário
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="notifFrequency" id="notifWeekly">
+                                            <label class="form-check-label" for="notifWeekly">
+                                                Resumo semanal
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary">Salvar Preferências</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Tab -->
+                    <div class="tab-pane fade" id="payment">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Métodos de Pagamento</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3 p-3 border rounded">
+                                    <div class="me-3">
+                                        <i class="bi bi-credit-card fs-3"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0">Cartão de Crédito</h6>
+                                        <p class="mb-0 text-muted">**** **** **** 1234 • Visa • Expira em 12/25</p>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-primary me-2">Editar</button>
+                                        <button class="btn btn-sm btn-outline-danger">Remover</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-center mb-3 p-3 border rounded">
+                                    <div class="me-3">
+                                        <i class="bi bi-bank fs-3"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0">Débito Automático</h6>
+                                        <p class="mb-0 text-muted">Banco XYZ • Ag. 1234 • CC. 56789-0</p>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-primary me-2">Editar</button>
+                                        <button class="btn btn-sm btn-outline-danger">Remover</button>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPaymentMethodModal">
+                                    <i class="bi bi-plus-circle me-2"></i> Adicionar Método de Pagamento
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Método de Pagamento Padrão</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="defaultPayment" id="defaultCard" checked>
+                                        <label class="form-check-label" for="defaultCard">
+                                            Cartão de Crédito (**** 1234)
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="defaultPayment" id="defaultDebit">
+                                        <label class="form-check-label" for="defaultDebit">
+                                            Débito Automático (Banco XYZ)
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="defaultPayment" id="defaultBoleto">
+                                        <label class="form-check-label" for="defaultBoleto">
+                                            Boleto Bancário
+                                        </label>
+                                    </div>
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary">Salvar Preferências</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Privacy Tab -->
+                    <div class="tab-pane fade" id="privacy">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Configurações de Privacidade</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <h6 class="mb-3">Visibilidade do Perfil</h6>
+                                    <div class="mb-4">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="showPhone" checked>
+                                            <label class="form-check-label" for="showPhone">Mostrar meu telefone para outros moradores</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="showEmail" checked>
+                                            <label class="form-check-label" for="showEmail">Mostrar meu email para outros moradores</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="showBirthday">
+                                            <label class="form-check-label" for="showBirthday">Mostrar minha data de nascimento</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3">Compartilhamento de Dados</h6>
+                                    <div class="mb-4">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="shareData" checked>
+                                            <label class="form-check-label" for="shareData">Permitir compartilhamento de dados com parceiros do condomínio</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="receiveOffers">
+                                            <label class="form-check-label" for="receiveOffers">Receber ofertas e promoções de parceiros</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary">Salvar Preferências</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Exclusão de Conta</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted">A exclusão da sua conta removerá permanentemente todos os seus dados pessoais do sistema. Esta ação não pode ser desfeita.</p>
+                                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
+                                    Solicitar Exclusão de Conta
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Appearance Tab -->
+                    <div class="tab-pane fade" id="appearance">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Tema</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="mb-4">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="theme" id="themeLight" checked>
+                                            <label class="form-check-label" for="themeLight">
+                                                Claro
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="theme" id="themeDark">
+                                            <label class="form-check-label" for="themeDark">
+                                                Escuro
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="theme" id="themeSystem">
+                                            <label class="form-check-label" for="themeSystem">
+                                                Usar configuração do sistema
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3">Tamanho da Fonte</h6>
+                                    <div class="mb-4">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="fontSize" id="fontSmall">
+                                            <label class="form-check-label" for="fontSmall">
+                                                Pequeno
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="fontSize" id="fontMedium" checked>
+                                            <label class="form-check-label" for="fontMedium">
+                                                Médio
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="fontSize" id="fontLarge">
+                                            <label class="form-check-label" for="fontLarge">
+                                                Grande
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary">Salvar Preferências</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Payment Method Modal -->
+        <div class="modal fade" id="addPaymentMethodModal" tabindex="-1" aria-labelledby="addPaymentMethodModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addPaymentMethodModalLabel">Adicionar Método de Pagamento</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <ul class="nav nav-pills mb-3" id="paymentMethodTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="credit-card-tab" data-bs-toggle="pill" data-bs-target="#credit-card" type="button" role="tab" aria-controls="credit-card" aria-selected="true">Cartão de Crédito</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="debit-tab" data-bs-toggle="pill" data-bs-target="#debit" type="button" role="tab" aria-controls="debit" aria-selected="false">Débito Automático</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="paymentMethodTabContent">
+                            <div class="tab-pane fade show active" id="credit-card" role="tabpanel" aria-labelledby="credit-card-tab">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="cardNumber" class="form-label">Número do Cartão</label>
+                                        <input type="text" class="form-control" id="cardNumber" placeholder="0000 0000 0000 0000">
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="cardExpiry" class="form-label">Validade</label>
+                                            <input type="text" class="form-control" id="cardExpiry" placeholder="MM/AA">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="cardCvv" class="form-label">CVV</label>
+                                            <input type="text" class="form-control" id="cardCvv" placeholder="123">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="cardName" class="form-label">Nome no Cartão</label>
+                                        <input type="text" class="form-control" id="cardName" placeholder="Nome como está no cartão">
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="defaultPaymentCard">
+                                        <label class="form-check-label" for="defaultPaymentCard">
+                                            Definir como método de pagamento padrão
+                                        </label>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="tab-pane fade" id="debit" role="tabpanel" aria-labelledby="debit-tab">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="bankName" class="form-label">Banco</label>
+                                        <select class="form-select" id="bankName">
+                                            <option value="">Selecione o banco</option>
+                                            <option value="1">Banco do Brasil</option>
+                                            <option value="2">Caixa Econômica Federal</option>
+                                            <option value="3">Itaú</option>
+                                            <option value="4">Bradesco</option>
+                                            <option value="5">Santander</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="agencyNumber" class="form-label">Agência</label>
+                                        <input type="text" class="form-control" id="agencyNumber" placeholder="Número da agência">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="accountNumber" class="form-label">Conta</label>
+                                        <input type="text" class="form-control" id="accountNumber" placeholder="Número da conta">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="accountType" class="form-label">Tipo de Conta</label>
+                                        <select class="form-select" id="accountType">
+                                            <option value="1">Conta Corrente</option>
+                                            <option value="2">Conta Poupança</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="defaultPaymentDebit">
+                                        <label class="form-check-label" for="defaultPaymentDebit">
+                                            Definir como método de pagamento padrão
+                                        </label>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary">Salvar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Delete Account Modal -->
+        <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteAccountModalLabel">Confirmar Exclusão de Conta</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i> Esta ação não pode ser desfeita!
+                        </div>
+                        <p>Ao excluir sua conta, você perderá acesso a todos os seus dados e informações no sistema. Confirme sua senha para prosseguir com a exclusão.</p>
+                        <div class="mb-3">
+                            <label for="deletePassword" class="form-label">Senha</label>
+                            <input type="password" class="form-control" id="deletePassword">
+                        </div>
+                        <div class="mb-3">
+                            <label for="deleteReason" class="form-label">Motivo da Exclusão (opcional)</label>
+                            <textarea class="form-control" id="deleteReason" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-danger">Confirmar Exclusão</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/scripts.js"></script>
+</body>
+</html>
+

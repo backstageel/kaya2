@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOSTMOZ - Registro de Entradas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar Toggle Button (Mobile) -->
+  <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="bi bi-list"></i>
+  </button>
+  
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+      <div class="logo-container">
+          <img src="../assets/img/logo.png" alt="HOSTMOZ Logo" class="img-fluid">
+      </div>
+      <ul class="nav flex-column">
+          <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">
+                  <i class="bi bi-house-door"></i> Dashboard
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="visitantes.html">
+                  <i class="bi bi-people"></i> Visitantes
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link active" href="entradas.html">
+                  <i class="bi bi-box-arrow-in-right"></i> Entradas
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="saidas.html">
+                  <i class="bi bi-box-arrow-right"></i> Saídas
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="correspondencias.html">
+                  <i class="bi bi-envelope"></i> Correspondências
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="ocorrencias.html">
+                  <i class="bi bi-exclamation-triangle"></i> Ocorrências
+              </a>
+          </li>
+      </ul>
+      <div class="sidebar-footer">
+          <a class="nav-link" href="configuracoes.html">
+              <i class="bi bi-gear"></i> Configurações
+          </a>
+          <a class="nav-link" href="../public/login.html">
+              <i class="bi bi-box-arrow-left"></i> Sair
+          </a>
+      </div>
+  </div>
+  
+  <!-- Mobile Bottom Navbar -->
+  <div class="mobile-navbar">
+      <div class="container">
+          <div class="row text-center">
+              <div class="col">
+                  <a class="nav-link" href="dashboard.html">
+                      <i class="bi bi-house-door"></i>
+                      <span>Dashboard</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="visitantes.html">
+                      <i class="bi bi-people"></i>
+                      <span>Visitantes</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link active" href="entradas.html">
+                      <i class="bi bi-box-arrow-in-right"></i>
+                      <span>Entradas</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="ocorrencias.html">
+                      <i class="bi bi-exclamation-triangle"></i>
+                      <span>Ocorrências</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="#" id="mobileMore">
+                      <i class="bi bi-three-dots"></i>
+                      <span>Mais</span>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+      <!-- Content Header -->
+      <div class="content-header">
+          <h1 class="h3 mb-0">Registro de Entradas</h1>
+          <div class="user-dropdown dropdown">
+              <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                  <div class="user-avatar">JP</div>
+                  <div>
+                      <div class="fw-bold">João Pereira</div>
+                      <div class="small text-muted">Porteiro</div>
+                  </div>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                  <li><a class="dropdown-item" href="perfil.html"><i class="bi bi-person me-2"></i> Meu Perfil</a></li>
+                  <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear me-2"></i> Configurações</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="../public/login.html"><i class="bi bi-box-arrow-left me-2"></i> Sair</a></li>
+              </ul>
+          </div>
+      </div>
+      
+      <!-- Entries Content -->
+      <div class="row mb-4">
+          <div class="col-md-12">
+              <div class="card">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0">Registro de Entradas</h5>
+                      <div>
+                          <button class="btn btn-sm btn-outline-primary me-2">
+                              <i class="bi bi-download me-1"></i> Exportar
+                          </button>
+                          <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newEntryModal">
+                              <i class="bi bi-box-arrow-in-right me-1"></i> Nova Entrada
+                          </button>
+                      </div>
+                  </div>
+                  <div class="card-body">
+                      <div class="row mb-3">
+                          <div class="col-md-6">
+                              <div class="input-group">
+                                  <input type="text" class="form-control" placeholder="Buscar entradas...">
+                                  <button class="btn btn-outline-secondary" type="button">
+                                      <i class="bi bi-search"></i>
+                                  </button>
+                              </div>
+                          </div>
+                          <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                              <div class="btn-group">
+                                  <button type="button" class="btn btn-outline-secondary active">Hoje</button>
+                                  <button type="button" class="btn btn-outline-secondary">Esta Semana</button>
+                                  <button type="button" class="btn btn-outline-secondary">Este Mês</button>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <div class="table-responsive">
+                          <table class="table table-hover">
+                              <thead>
+                                  <tr>
+                                      <th>Nome</th>
+                                      <th>Tipo</th>
+                                      <th>Destino</th>
+                                      <th>Horário de Entrada</th>
+                                      <th>Motivo</th>
+                                      <th>Status</th>
+                                      <th>Ações</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  <tr>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              <div class="user-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">CM</div>
+                                              <div>
+                                                  <div class="fw-bold">Carlos Mendes</div>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td><span class="badge bg-success">Morador</span></td>
+                                      <td>Apto 101 - Bloco A</td>
+                                      <td>10:15</td>
+                                      <td>-</td>
+                                      <td><span class="badge bg-primary">Presente</span></td>
+                                      <td>
+                                          <div class="dropdown">
+                                              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                                  Ações
+                                              </button>
+                                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i> Registrar Saída</a></li>
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i> Editar</a></li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              <div class="user-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">MO</div>
+                                              <div>
+                                                  <div class="fw-bold">Maria Oliveira</div>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td><span class="badge bg-success">Moradora</span></td>
+                                      <td>Apto 203 - Bloco B</td>
+                                      <td>09:45</td>
+                                      <td>-</td>
+                                      <td><span class="badge bg-primary">Presente</span></td>
+                                      <td>
+                                          <div class="dropdown">
+                                              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                                                  Ações
+                                              </button>
+                                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i> Registrar Saída</a></li>
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i> Editar</a></li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              <div class="user-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">RA</div>
+                                              <div>
+                                                  <div class="fw-bold">Roberto Alves</div>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td><span class="badge bg-info">Visitante</span></td>
+                                      <td>Apto 305 - Bloco A</td>
+                                      <td>09:30</td>
+                                      <td>Visita social</td>
+                                      <td><span class="badge bg-primary">Presente</span></td>
+                                      <td>
+                                          <div class="dropdown">
+                                              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
+                                                  Ações
+                                              </button>
+                                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton3">
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i> Registrar Saída</a></li>
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i> Editar</a></li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              <div class="user-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">IF</div>
+                                              <div>
+                                                  <div class="fw-bold">Entrega iFood</div>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td><span class="badge bg-warning">Entregador</span></td>
+                                      <td>Apto 402 - Bloco B</td>
+                                      <td>09:15</td>
+                                      <td>Entrega de comida</td>
+                                      <td><span class="badge bg-success">Saiu</span></td>
+                                      <td>
+                                          <div class="dropdown">
+                                              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton4" data-bs-toggle="dropdown" aria-expanded="false">
+                                                  Ações
+                                              </button>
+                                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton4">
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i> Editar</a></li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                              </tbody>
+                          </table>
+                      </div>
+                      
+                      <div class="d-flex justify-content-between align-items-center mt-3">
+                          <div>
+                              <span class="text-muted">Mostrando 1-4 de 32 entradas hoje</span>
+                          </div>
+                          <nav aria-label="Page navigation">
+                              <ul class="pagination">
+                                  <li class="page-item disabled">
+                                      <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+                                  </li>
+                                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                  <li class="page-item">
+                                      <a class="page-link" href="#">Próxima</a>
+                                  </li>
+                              </ul>
+                          </nav>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Entry Stats -->
+      <div class="row">
+          <div class="col-md-4 mb-4">
+              <div class="card h-100">
+                  <div class="card-header">
+                      <h5 class="mb-0">Estatísticas de Hoje</h5>
+                  </div>
+                  <div class="card-body">
+                      <div class="mb-4">
+                          <h6 class="text-muted mb-2">Total de Entradas</h6>
+                          <div class="d-flex align-items-center">
+                              <h3 class="mb-0 me-3">32</h3>
+                              <span class="badge bg-success">+5 que ontem</span>
+                          </div>
+                      </div>
+                      <div class="mb-4">
+                          <h6 class="text-muted mb-2">Entradas por Tipo</h6>
+                          <div class="progress" style="height: 20px;">
+                              <div class="progress-bar bg-success" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+                              <div class="progress-bar bg-info" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
+                              <div class="progress-bar bg-warning" role="progressbar" style="width: 15%;" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100">15%</div>
+                              <div class="progress-bar bg-danger" role="progressbar" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">10%</div>
+                          </div>
+                          <div class="d-flex justify-content-between mt-2">
+                              <small><span class="badge bg-success me-1"></span> Moradores</small>
+                              <small><span class="badge bg-info me-1"></span> Visitantes</small>
+                              <small><span class="badge bg-warning me-1"></span> Entregadores</small>
+                              <small><span class="badge bg-danger me-1"></span> Outros</small>
+                          </div>
+                      </div>
+                      <div>
+                          <h6 class="text-muted mb-2">Horários de Pico</h6>
+                          <div class="progress" style="height: 20px;">
+                              <div class="progress-bar bg-primary" role="progressbar" style="width: 30%;" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">30%</div>
+                              <div class="progress-bar bg-info" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">45%</div>
+                              <div class="progress-bar bg-warning" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
+                          </div>
+                          <div class="d-flex justify-content-between mt-2">
+                              <small><span class="badge bg-primary me-1"></span> Manhã</small>
+                              <small><span class="badge bg-info me-1"></span> Tarde</small>
+                              <small><span class="badge bg-warning me-1"></span> Noite</small>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="col-md-8 mb-4">
+              <div class="card h-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0">Entradas Pendentes de Aprovação</h5>
+                      <a href="#" class="btn btn-sm btn-outline-primary">Ver Todas</a>
+                  </div>
+                  <div class="card-body p-0">
+                      <div class="list-group list-group-flush">
+                          <div class="list-group-item">
+                              <div class="d-flex w-100 justify-content-between">
+                                  <h6 class="mb-1">Técnico de Internet</h6>
+                                  <small class="text-muted">Agora</small>
+                              </div>
+                              <p class="mb-1">Apto 101 - Bloco A (João da Silva)</p>
+                              <div class="d-flex justify-content-between align-items-center mt-2">
+                                  <small class="text-warning">Aguardando confirmação do morador</small>
+                                  <div>
+                                      <button class="btn btn-sm btn-success me-1">Aprovar</button>
+                                      <button class="btn btn-sm btn-danger">Recusar</button>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="list-group-item">
+                              <div class="d-flex w-100 justify-content-between">
+                                  <h6 class="mb-1">Entrega de Móveis</h6>
+                                  <small class="text-muted">15 min atrás</small>
+                              </div>
+                              <p class="mb-1">Apto 203 - Bloco B (Maria Oliveira)</p>
+                              <div class="d-flex justify-content-between align-items-center mt-2">
+                                  <small class="text-warning">Aguardando confirmação do morador</small>
+                                  <div>
+                                      <button class="btn btn-sm btn-success me-1">Aprovar</button>
+                                      <button class="btn btn-sm btn-danger">Recusar</button>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="list-group-item">
+                              <div class="d-flex w-100 justify-content-between">
+                                  <h6 class="mb-1">Visitante - Ana Rodrigues</h6>
+                                  <small class="text-muted">30 min atrás</small>
+                              </div>
+                              <p class="mb-1">Apto 305 - Bloco A (Pedro Santos)</p>
+                              <div class="d-flex justify-content-between align-items-center mt-2">
+                                  <small class="text-warning">Aguardando confirmação do morador</small>
+                                  <div>
+                                      <button class="btn btn-sm btn-success me-1">Aprovar</button>
+                                      <button class="btn btn-sm btn-danger">Recusar</button>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- New Entry Modal -->
+      <div class="modal fade" id="newEntryModal" tabindex="-1" aria-labelledby="newEntryModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                  <div class="modal-header">
+                      <h5 class="modal-title" id="newEntryModalLabel">Registrar Nova Entrada</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                      <form>
+                          <div class="row mb-3">
+                              <div class="col-md-6">
+                                  <label for="entryType" class="form-label">Tipo</label>
+                                  <select class="form-select" id="entryType" required>
+                                      <option value="" selected disabled>Selecione o tipo</option>
+                                      <option value="resident">Morador</option>
+                                      <option value="visitor">Visitante</option>
+                                      <option value="service">Prestador de Serviço</option>
+                                      <option value="delivery">Entregador</option>
+                                  </select>
+                              </div>
+                              <div class="col-md-6">
+                                  <label for="entryPerson" class="form-label">Pessoa</label>
+                                  <select class="form-select" id="entryPerson">
+                                      <option value="" selected disabled>Selecione a pessoa</option>
+                                      <option value="new">Nova Pessoa</option>
+                                  </select>
+                              </div>
+                          </div>
+                          
+                          <div id="newPersonForm">
+                              <div class="row mb-3">
+                                  <div class="col-md-6">
+                                      <label for="entryName" class="form-label">Nome Completo</label>
+                                      <input type="text" class="form-control" id="entryName" required>
+                                  </div>
+                                  <div class="col-md-6">
+                                      <label for="entryDocument" class="form-label">CPF/RG</label>
+                                      <input type="text" class="form-control" id="entryDocument" required>
+                                  </div>
+                              </div>
+                              <div class="row mb-3">
+                                  <div class="col-md-6">
+                                      <label for="entryPhone" class="form-label">Telefone</label>
+                                      <input type="tel" class="form-control" id="entryPhone">
+                                  </div>
+                                  <div class="col-md-6">
+                                      <label for="entryCompany" class="form-label">Empresa (se aplicável)</label>
+                                      <input type="text" class="form-control" id="entryCompany">
+                                  </div>
+                              </div>
+                          </div>
+                          
+                          <div class="row mb-3">
+                              <div class="col-md-6">
+                                  <label for="entryDestination" class="form-label">Destino</label>
+                                  <select class="form-select" id="entryDestination" required>
+                                      <option value="" selected disabled>Selecione o destino</option>
+                                      <option value="101A">Apto 101 - Bloco A</option>
+                                      <option value="102A">Apto 102 - Bloco A</option>
+                                      <option value="201A">Apto 201 - Bloco A</option>
+                                      <option value="202A">Apto 202 - Bloco A</option>
+                                      <option value="101B">Apto 101 - Bloco B</option>
+                                      <option value="102B">Apto 102 - Bloco B</option>
+                                      <option value="common">Área Comum</option>
+                                  </select>
+                              </div>
+                              <div class="col-md-6">
+                                  <label for="entryReason" class="form-label">Motivo da Visita</label>
+                                  <input type="text" class="form-control" id="entryReason">
+                              </div>
+                          </div>
+                          <div class="row mb-3">
+                              <div class="col-md-6">
+                                  <label for="entryTime" class="form-label">Horário de Entrada</label>
+                                  <input type="time" class="form-control" id="entryTime" value="10:00" required>
+                              </div>
+                              <div class="col-md-6">
+                                  <label for="entryVehicle" class="form-label">Veículo (se aplicável)</label>
+                                  <input type="text" class="form-control" id="entryVehicle" placeholder="Modelo e Placa">
+                              </div>
+                          </div>
+                          <div class="mb-3">
+                              <label for="entryNotes" class="form-label">Observações</label>
+                              <textarea class="form-control" id="entryNotes" rows="3"></textarea>
+                          </div>
+                          <div class="mb-3">
+                              <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" id="requireApproval">
+                                  <label class="form-check-label" for="requireApproval">
+                                      Requer aprovação do morador
+                                  </label>
+                              </div>
+                          </div>
+                      </form>
+                  </div>
+                  <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                      <button type="button" class="btn btn-primary">Registrar Entrada</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/scripts.js"></script>
+</body>
+</html>
+

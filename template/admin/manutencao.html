@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Manutenção | Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar Toggle Button (Mobile) -->
+  <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="bi bi-list"></i>
+  </button>
+  
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+      <div class="logo-container">
+          <img src="../assets/img/logo.png" alt="HOSTMOZ Logo" class="img-fluid">
+      </div>
+      <ul class="nav flex-column">
+          <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">
+                  <i class="bi bi-speedometer2"></i> Dashboard
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="moradores.html">
+                  <i class="bi bi-people"></i> Moradores
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="financeiro.html">
+                  <i class="bi bi-cash-coin"></i> Financeiro
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="reservas.html">
+                  <i class="bi bi-calendar-check"></i> Reservas
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link active" href="manutencao.html">
+                  <i class="bi bi-tools"></i> Manutenção
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="comunicados.html">
+                  <i class="bi bi-megaphone"></i> Comunicados
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="documentos.html">
+                  <i class="bi bi-file-earmark-text"></i> Documentos
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="portaria.html">
+                  <i class="bi bi-shield-check"></i> Portaria
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="relatorios.html">
+                  <i class="bi bi-graph-up"></i> Relatórios
+              </a>
+          </li>
+      </ul>
+      <div class="sidebar-footer">
+          <a class="nav-link" href="configuracoes.html">
+              <i class="bi bi-gear"></i> Configurações
+          </a>
+          <a class="nav-link" href="../public/login.html">
+              <i class="bi bi-box-arrow-left"></i> Sair
+          </a>
+      </div>
+  </div>
+  
+  <!-- Mobile Bottom Navbar -->
+  <div class="mobile-navbar">
+      <div class="container">
+          <div class="row text-center">
+              <div class="col">
+                  <a class="nav-link" href="dashboard.html">
+                      <i class="bi bi-speedometer2"></i>
+                      <span>Dashboard</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="moradores.html">
+                      <i class="bi bi-people"></i>
+                      <span>Moradores</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="financeiro.html">
+                      <i class="bi bi-cash-coin"></i>
+                      <span>Financeiro</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="reservas.html">
+                      <i class="bi bi-calendar-check"></i>
+                      <span>Reservas</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link active" href="#" id="mobileMore">
+                      <i class="bi bi-three-dots"></i>
+                      <span>Mais</span>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+      <!-- Content Header -->
+      <div class="content-header">
+          <h1 class="h3 mb-0">Gestão de Manutenção</h1>
+          <div class="user-dropdown dropdown">
+              <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                  <div class="user-avatar">AD</div>
+                  <div>
+                      <div class="fw-bold">Administrador</div>
+                      <div class="small text-muted">Admin</div>
+                  </div>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                  <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear me-2"></i> Configurações</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="../public/login.html"><i class="bi bi-box-arrow-left me-2"></i> Sair</a></li>
+              </ul>
+          </div>
+      </div>
+      
+      <!-- Main Content -->
+      <div class="row mb-4">
+          <div class="col-md-3">
+              <div class="card text-white bg-primary">
+                  <div class="card-body">
+                      <h5 class="card-title">Solicitações Abertas</h5>
+                      <p class="card-text display-4">12</p>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-3">
+              <div class="card text-white bg-warning">
+                  <div class="card-body">
+                      <h5 class="card-title">Em Andamento</h5>
+                      <p class="card-text display-4">5</p>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-3">
+              <div class="card text-white bg-success">
+                  <div class="card-body">
+                      <h5 class="card-title">Concluídas (Mês)</h5>
+                      <p class="card-text display-4">23</p>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-3">
+              <div class="card text-white bg-danger">
+                  <div class="card-body">
+                      <h5 class="card-title">Atrasadas</h5>
+                      <p class="card-text display-4">3</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="card mb-4">
+          <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Solicitações de Manutenção</h5>
+              <div>
+                  <button class="btn btn-sm btn-outline-secondary me-2" data-bs-toggle="modal" data-bs-target="#filterModal">
+                      <i class="bi bi-funnel"></i> Filtrar
+                  </button>
+                  <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newMaintenanceModal">
+                      <i class="bi bi-plus-circle"></i> Nova Manutenção
+                  </button>
+              </div>
+          </div>
+          <div class="card-body">
+              <div class="table-responsive">
+                  <table class="table table-striped table-hover">
+                      <thead>
+                          <tr>
+                              <th>ID</th>
+                              <th>Data</th>
+                              <th>Morador</th>
+                              <th>Apartamento</th>
+                              <th>Tipo</th>
+                              <th>Descrição</th>
+                              <th>Status</th>
+                              <th>Ações</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          <tr>
+                              <td>#1254</td>
+                              <td>15/03/2023</td>
+                              <td>Carlos Silva</td>
+                              <td>Bloco A - 102</td>
+                              <td>Hidráulica</td>
+                              <td>Vazamento na cozinha</td>
+                              <td><span class="badge bg-warning">Em andamento</span></td>
+                              <td>
+                                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#viewMaintenanceModal"><i class="bi bi-eye"></i></button>
+                                  <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#updateStatusModal"><i class="bi bi-check2-circle"></i></button>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td>#1253</td>
+                              <td>14/03/2023</td>
+                              <td>Ana Oliveira</td>
+                              <td>Bloco B - 305</td>
+                              <td>Elétrica</td>
+                              <td>Curto-circuito no banheiro</td>
+                              <td><span class="badge bg-primary">Aberta</span></td>
+                              <td>
+                                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#viewMaintenanceModal"><i class="bi bi-eye"></i></button>
+                                  <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#updateStatusModal"><i class="bi bi-check2-circle"></i></button>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td>#1252</td>
+                              <td>12/03/2023</td>
+                              <td>Roberto Almeida</td>
+                              <td>Bloco A - 401</td>
+                              <td>Estrutural</td>
+                              <td>Infiltração no teto</td>
+                              <td><span class="badge bg-danger">Atrasada</span></td>
+                              <td>
+                                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#viewMaintenanceModal"><i class="bi bi-eye"></i></button>
+                                  <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#updateStatusModal"><i class="bi bi-check2-circle"></i></button>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td>#1251</td>
+                              <td>10/03/2023</td>
+                              <td>Juliana Santos</td>
+                              <td>Bloco C - 201</td>
+                              <td>Ar Condicionado</td>
+                              <td>Manutenção preventiva</td>
+                              <td><span class="badge bg-success">Concluída</span></td>
+                              <td>
+                                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#viewMaintenanceModal"><i class="bi bi-eye"></i></button>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td>#1250</td>
+                              <td>08/03/2023</td>
+                              <td>Marcos Pereira</td>
+                              <td>Bloco B - 102</td>
+                              <td>Pintura</td>
+                              <td>Reparo na parede da sala</td>
+                              <td><span class="badge bg-warning">Em andamento</span></td>
+                              <td>
+                                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#viewMaintenanceModal"><i class="bi bi-eye"></i></button>
+                                  <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#updateStatusModal"><i class="bi bi-check2-circle"></i></button>
+                              </td>
+                          </tr>
+                      </tbody>
+                  </table>
+              </div>
+              <nav>
+                  <ul class="pagination justify-content-center">
+                      <li class="page-item disabled">
+                          <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                      </li>
+                      <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                      <li class="page-item"><a class="page-link" href="#">2</a></li>
+                      <li class="page-item"><a class="page-link" href="#">3</a></li>
+                      <li class="page-item">
+                          <a class="page-link" href="#">Próximo</a>
+                      </li>
+                  </ul>
+              </nav>
+          </div>
+      </div>
+
+      <div class="row">
+          <div class="col-md-6">
+              <div class="card mb-4">
+                  <div class="card-header">
+                      <h5 class="mb-0">Manutenções por Tipo</h5>
+                  </div>
+                  <div class="card-body">
+                      <canvas id="maintenanceTypeChart" height="250"></canvas>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-6">
+              <div class="card mb-4">
+                  <div class="card-header">
+                      <h5 class="mb-0">Prestadores de Serviço</h5>
+                  </div>
+                  <div class="card-body">
+                      <div class="table-responsive">
+                          <table class="table table-sm">
+                              <thead>
+                                  <tr>
+                                      <th>Empresa</th>
+                                      <th>Especialidade</th>
+                                      <th>Contato</th>
+                                      <th>Avaliação</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  <tr>
+                                      <td>Hidro Serviços</td>
+                                      <td>Hidráulica</td>
+                                      <td>(11) 98765-4321</td>
+                                      <td>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star text-warning"></i>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>Eletro Tech</td>
+                                      <td>Elétrica</td>
+                                      <td>(11) 91234-5678</td>
+                                      <td>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-half text-warning"></i>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>Constrular</td>
+                                      <td>Estrutural</td>
+                                      <td>(11) 97654-3210</td>
+                                      <td>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star text-warning"></i>
+                                          <i class="bi bi-star text-warning"></i>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>Ar Frio</td>
+                                      <td>Ar Condicionado</td>
+                                      <td>(11) 95678-1234</td>
+                                      <td>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                          <i class="bi bi-star-fill text-warning"></i>
+                                      </td>
+                                  </tr>
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- Modals -->
+  <!-- Filter Modal -->
+  <div class="modal fade" id="filterModal" tabindex="-1">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title">Filtrar Solicitações</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                  <form>
+                      <div class="mb-3">
+                          <label class="form-label">Status</label>
+                          <select class="form-select">
+                              <option value="">Todos</option>
+                              <option value="open">Aberta</option>
+                              <option value="in_progress">Em andamento</option>
+                              <option value="completed">Concluída</option>
+                              <option value="delayed">Atrasada</option>
+                          </select>
+                      </div>
+                      <div class="mb-3">
+                          <label class="form-label">Tipo</label>
+                          <select class="form-select">
+                              <option value="">Todos</option>
+                              <option value="hydraulic">Hidráulica</option>
+                              <option value="electric">Elétrica</option>
+                              <option value="structural">Estrutural</option>
+                              <option value="ac">Ar Condicionado</option>
+                              <option value="painting">Pintura</option>
+                          </select>
+                      </div>
+                      <div class="mb-3">
+                          <label class="form-label">Período</label>
+                          <div class="row">
+                              <div class="col">
+                                  <input type="date" class="form-control" placeholder="De">
+                              </div>
+                              <div class="col">
+                                  <input type="date" class="form-control" placeholder="Até">
+                              </div>
+                          </div>
+                      </div>
+                  </form>
+              </div>
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="button" class="btn btn-primary">Aplicar Filtros</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- New Maintenance Modal -->
+  <div class="modal fade" id="newMaintenanceModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title">Nova Solicitação de Manutenção</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                  <form>
+                      <div class="row mb-3">
+                          <div class="col-md-6">
+                              <label class="form-label">Morador</label>
+                              <select class="form-select">
+                                  <option selected>Selecione o morador</option>
+                                  <option>Carlos Silva</option>
+                                  <option>Ana Oliveira</option>
+                                  <option>Roberto Almeida</option>
+                                  <option>Juliana Santos</option>
+                              </select>
+                          </div>
+                          <div class="col-md-6">
+                              <label class="form-label">Apartamento</label>
+                              <select class="form-select">
+                                  <option selected>Selecione o apartamento</option>
+                                  <option>Bloco A - 102</option>
+                                  <option>Bloco A - 401</option>
+                                  <option>Bloco B - 102</option>
+                                  <option>Bloco B - 305</option>
+                                  <option>Bloco C - 201</option>
+                              </select>
+                          </div>
+                      </div>
+                      <div class="row mb-3">
+                          <div class="col-md-6">
+                              <label class="form-label">Tipo de Manutenção</label>
+                              <select class="form-select">
+                                  <option selected>Selecione o tipo</option>
+                                  <option>Hidráulica</option>
+                                  <option>Elétrica</option>
+                                  <option>Estrutural</option>
+                                  <option>Ar Condicionado</option>
+                                  <option>Pintura</option>
+                              </select>
+                          </div>
+                          <div class="col-md-6">
+                              <label class="form-label">Prioridade</label>
+                              <select class="form-select">
+                                  <option>Baixa</option>
+                                  <option selected>Média</option>
+                                  <option>Alta</option>
+                                  <option>Urgente</option>
+                              </select>
+                          </div>
+                      </div>
+                      <div class="mb-3">
+                          <label class="form-label">Descrição do Problema</label>
+                          <textarea class="form-control" rows="3"></textarea>
+                      </div>
+                      <div class="mb-3">
+                          <label class="form-label">Prestador de Serviço</label>
+                          <select class="form-select">
+                              <option selected>Selecione o prestador</option>
+                              <option>Hidro Serviços</option>
+                              <option>Eletro Tech</option>
+                              <option>Constrular</option>
+                              <option>Ar Frio</option>
+                          </select>
+                      </div>
+                      <div class="mb-3">
+                          <label class="form-label">Data Prevista</label>
+                          <input type="date" class="form-control">
+                      </div>
+                      <div class="mb-3">
+                          <label class="form-label">Anexos</label>
+                          <input type="file" class="form-control" multiple>
+                      </div>
+                  </form>
+              </div>
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="button" class="btn btn-primary">Salvar</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- View Maintenance Modal -->
+  <div class="modal fade" id="viewMaintenanceModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title">Detalhes da Manutenção #1254</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                  <div class="row mb-3">
+                      <div class="col-md-6">
+                          <h6>Informações Gerais</h6>
+                          <p><strong>Morador:</strong> Carlos Silva</p>
+                          <p><strong>Apartamento:</strong> Bloco A - 102</p>
+                          <p><strong>Data da Solicitação:</strong> 15/03/2023</p>
+                          <p><strong>Status:</strong> <span class="badge bg-warning">Em andamento</span></p>
+                      </div>
+                      <div class="col-md-6">
+                          <h6>Detalhes do Serviço</h6>
+                          <p><strong>Tipo:</strong> Hidráulica</p>
+                          <p><strong>Prioridade:</strong> Média</p>
+                          <p><strong>Prestador:</strong> Hidro Serviços</p>
+                          <p><strong>Data Prevista:</strong> 18/03/2023</p>
+                      </div>
+                  </div>
+                  <div class="mb-3">
+                      <h6>Descrição</h6>
+                      <p>Vazamento na cozinha, próximo à pia. Já está causando infiltração na parede. Necessário verificar os canos e possível troca.</p>
+                  </div>
+                  <div class="mb-3">
+                      <h6>Histórico</h6>
+                      <div class="timeline">
+                          <div class="timeline-item">
+                              <div class="timeline-date">15/03/2023 10:30</div>
+                              <div class="timeline-content">
+                                  <p>Solicitação aberta por Carlos Silva</p>
+                              </div>
+                          </div>
+                          <div class="timeline-item">
+                              <div class="timeline-date">15/03/2023 14:15</div>
+                              <div class="timeline-content">
+                                  <p>Solicitação aprovada pelo síndico</p>
+                              </div>
+                          </div>
+                          <div class="timeline-item">
+                              <div class="timeline-date">16/03/2023 09:00</div>
+                              <div class="timeline-content">
+                                  <p>Prestador de serviço agendado: Hidro Serviços</p>
+                              </div>
+                          </div>
+                          <div class="timeline-item">
+                              <div class="timeline-date">17/03/2023 11:30</div>
+                              <div class="timeline-content">
+                                  <p>Início do serviço</p>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="mb-3">
+                      <h6>Anexos</h6>
+                      <div class="row">
+                          <div class="col-md-3 mb-2">
+                              <a href="#" class="d-block border p-2 text-center">
+                                  <i class="bi bi-image fs-1"></i>
+                                  <p class="small mb-0">foto_vazamento.jpg</p>
+                              </a>
+                          </div>
+                          <div class="col-md-3 mb-2">
+                              <a href="#" class="d-block border p-2 text-center">
+                                  <i class="bi bi-file-pdf fs-1"></i>
+                                  <p class="small mb-0">orçamento.pdf</p>
+                              </a>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateStatusModal">Atualizar Status</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- Update Status Modal -->
+  <div class="modal fade" id="updateStatusModal" tabindex="-1">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title">Atualizar Status da Manutenção</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                  <form>
+                      <div class="mb-3">
+                          <label class="form-label">Novo Status</label>
+                          <select class="form-select">
+                              <option>Aberta</option>
+                              <option selected>Em andamento</option>
+                              <option>Concluída</option>
+                              <option>Cancelada</option>
+                          </select>
+                      </div>
+                      <div class="mb-3">
+                          <label class="form-label">Observações</label>
+                          <textarea class="form-control" rows="3"></textarea>
+                      </div>
+                      <div class="mb-3">
+                          <label class="form-label">Anexos</label>
+                          <input type="file" class="form-control" multiple>
+                      </div>
+                  </form>
+              </div>
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="button" class="btn btn-primary">Salvar</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../assets/js/scripts.js"></script>
+  <script>
+      // Chart for maintenance types
+      const maintenanceTypeCtx = document.getElementById('maintenanceTypeChart').getContext('2d');
+      const maintenanceTypeChart = new Chart(maintenanceTypeCtx, {
+          type: 'pie',
+          data: {
+              labels: ['Hidráulica', 'Elétrica', 'Estrutural', 'Ar Condicionado', 'Pintura'],
+              datasets: [{
+                  data: [12, 8, 5, 7, 3],
+                  backgroundColor: [
+                      '#4e73df',
+                      '#1cc88a',
+                      '#36b9cc',
+                      '#f6c23e',
+                      '#e74a3b'
+                  ]
+              }]
+          },
+          options: {
+              responsive: true,
+              plugins: {
+                  legend: {
+                      position: 'bottom'
+                  }
+              }
+          }
+      });
+  </script>
+</body>
+</html>
+

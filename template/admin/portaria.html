@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOSTMOZ - Gerenciamento da Portaria</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar Toggle Button (Mobile) -->
+  <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="bi bi-list"></i>
+  </button>
+  
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+      <div class="logo-container">
+          <img src="../assets/img/logo.png" alt="HOSTMOZ Logo" class="img-fluid">
+      </div>
+      <ul class="nav flex-column">
+          <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">
+                  <i class="bi bi-house-door"></i> Dashboard
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="moradores.html">
+                  <i class="bi bi-people"></i> Moradores
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="financeiro.html">
+                  <i class="bi bi-cash-stack"></i> Financeiro
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="reservas.html">
+                  <i class="bi bi-calendar-check"></i> Reservas
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="manutencao.html">
+                  <i class="bi bi-tools"></i> Manutenção
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="comunicados.html">
+                  <i class="bi bi-megaphone"></i> Comunicados
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="documentos.html">
+                  <i class="bi bi-file-earmark-text"></i> Documentos
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="relatorios.html">
+                  <i class="bi bi-graph-up"></i> Relatórios
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link active" href="portaria.html">
+                  <i class="bi bi-shield-check"></i> Portaria
+              </a>
+          </li>
+      </ul>
+      <div class="sidebar-footer">
+          <a class="nav-link" href="configuracoes.html">
+              <i class="bi bi-gear"></i> Configurações
+          </a>
+          <a class="nav-link" href="../public/login.html">
+              <i class="bi bi-box-arrow-left"></i> Sair
+          </a>
+      </div>
+  </div>
+  
+  <!-- Mobile Bottom Navbar -->
+  <div class="mobile-navbar">
+      <div class="container">
+          <div class="row text-center">
+              <div class="col">
+                  <a class="nav-link" href="dashboard.html">
+                      <i class="bi bi-house-door"></i>
+                      <span>Dashboard</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="moradores.html">
+                      <i class="bi bi-people"></i>
+                      <span>Moradores</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="financeiro.html">
+                      <i class="bi bi-cash-stack"></i>
+                      <span>Financeiro</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="comunicados.html">
+                      <i class="bi bi-megaphone"></i>
+                      <span>Comunicados</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link active" href="#" id="mobileMore">
+                      <i class="bi bi-three-dots"></i>
+                      <span>Mais</span>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+      <!-- Content Header -->
+      <div class="content-header">
+          <h1 class="h3 mb-0">Gerenciamento da Portaria</h1>
+          <div class="user-dropdown dropdown">
+              <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                  <div class="user-avatar">AS</div>
+                  <div>
+                      <div class="fw-bold">Ana Santos</div>
+                      <div class="small text-muted">Administradora</div>
+                  </div>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                  <li><a class="dropdown-item" href="perfil.html"><i class="bi bi-person me-2"></i> Meu Perfil</a></li>
+                  <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear me-2"></i> Configurações</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="../public/login.html"><i class="bi bi-box-arrow-left me-2"></i> Sair</a></li>
+              </ul>
+          </div>
+      </div>
+      
+      <!-- Concierge Staff Content -->
+      <div class="row mb-4">
+          <div class="col-md-12">
+              <div class="card">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0">Equipe da Portaria</h5>
+                      <div>
+                          <button class="btn btn-sm btn-outline-primary me-2">
+                              <i class="bi bi-download me-1"></i> Exportar
+                          </button>
+                          <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newStaffModal">
+                              <i class="bi bi-person-plus me-1"></i> Novo Funcionário
+                          </button>
+                      </div>
+                  </div>
+                  <div class="card-body">
+                      <div class="row mb-3">
+                          <div class="col-md-6">
+                              <div class="input-group">
+                                  <input type="text" class="form-control" placeholder="Buscar funcionários...">
+                                  <button class="btn btn-outline-secondary" type="button">
+                                      <i class="bi bi-search"></i>
+                                  </button>
+                              </div>
+                          </div>
+                          <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                              <div class="btn-group">
+                                  <button type="button" class="btn btn-outline-secondary active">Todos</button>
+                                  <button type="button" class="btn btn-outline-secondary">Ativos</button>
+                                  <button type="button" class="btn btn-outline-secondary">Inativos</button>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <div class="table-responsive">
+                          <table class="table table-hover">
+                              <thead>
+                                  <tr>
+                                      <th>Nome</th>
+                                      <th>Cargo</th>
+                                      <th>Contato</th>
+                                      <th>Escala</th>
+                                      <th>Status</th>
+                                      <th>Ações</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  <tr>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              <div class="user-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">JP</div>
+                                              <div>
+                                                  <div class="fw-bold">João Pereira</div>
+                                                  <div class="small text-muted">joao.pereira@email.com</div>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td>Porteiro</td>
+                                      <td>(11) 98765-4321</td>
+                                      <td>Diurno (8h às 16h)</td>
+                                      <td><span class="badge bg-success">Ativo</span></td>
+                                      <td>
+                                          <div class="dropdown">
+                                              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                                  Ações
+                                              </button>
+                                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                                  <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#viewStaffModal"><i class="bi bi-eye me-2"></i> Visualizar</a></li>
+                                                  <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#editStaffModal"><i class="bi bi-pencil me-2"></i> Editar</a></li>
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i> Enviar Mensagem</a></li>
+                                                  <li><hr class="dropdown-divider"></li>
+                                                  <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#deactivateStaffModal"><i class="bi bi-slash-circle me-2"></i> Desativar</a></li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              <div class="user-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">MC</div>
+                                              <div>
+                                                  <div class="fw-bold">Maria Costa</div>
+                                                  <div class="small text-muted">maria.costa@email.com</div>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td>Porteira</td>
+                                      <td>(11) 97654-3210</td>
+                                      <td>Noturno (16h às 0h)</td>
+                                      <td><span class="badge bg-success">Ativa</span></td>
+                                      <td>
+                                          <div class="dropdown">
+                                              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                                                  Ações
+                                              </button>
+                                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
+                                                  <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#viewStaffModal"><i class="bi bi-eye me-2"></i> Visualizar</a></li>
+                                                  <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#editStaffModal"><i class="bi bi-pencil me-2"></i> Editar</a></li>
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i> Enviar Mensagem</a></li>
+                                                  <li><hr class="dropdown-divider"></li>
+                                                  <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#deactivateStaffModal"><i class="bi bi-slash-circle me-2"></i> Desativar</a></li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              <div class="user-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">RS</div>
+                                              <div>
+                                                  <div class="fw-bold">Roberto Silva</div>
+                                                  <div class="small text-muted">roberto.silva@email.com</div>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td>Porteiro</td>
+                                      <td>(11) 96543-2109</td>
+                                      <td>Noturno (0h às 8h)</td>
+                                      <td><span class="badge bg-success">Ativo</span></td>
+                                      <td>
+                                          <div class="dropdown">
+                                              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
+                                                  Ações
+                                              </button>
+                                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton3">
+                                                  <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#viewStaffModal"><i class="bi bi-eye me-2"></i> Visualizar</a></li>
+                                                  <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#editStaffModal"><i class="bi bi-pencil me-2"></i> Editar</a></li>
+                                                  <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i> Enviar Mensagem</a></li>
+                                                  <li><hr class="dropdown-divider"></li>
+                                                  <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#deactivateStaffModal"><i class="bi bi-slash-circle me-2"></i> Desativar</a></li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  <tr>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              <div class="user-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">CA</div>
+                                              <div>
+                                                  <div class="fw-bold">Carlos Almeida</div>
+                                                  <div class="small text-muted">carlos.almeida@email.com</div>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td>Porteiro</td>
+                                      <td>(11) 95432-1098</td>
+                                      <td>Diurno (8h às 16h)</td>
+                                      <td><span class="badge bg-danger">Inativo</span></td>
+                                      <td>
+                                          <div class="dropdown">
+                                              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton4" data-bs-toggle="dropdown" aria-expanded="false">
+                                                  Ações
+                                              </button>
+                                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton4">
+                                                  <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#viewStaffModal"><i class="bi bi-eye me-2"></i> Visualizar</a></li>
+                                                  <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#editStaffModal"><i class="bi bi-pencil me-2"></i> Editar</a></li>
+                                                  <li><a class="dropdown-item text-success" href="#"><i class="bi bi-check-circle me-2"></i> Ativar</a></li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                              </tbody>
+                          </table>
+                      </div>
+                      
+                      <div class="d-flex justify-content-between align-items-center mt-3">
+                          <div>
+                              <span class="text-muted">Mostrando 1-4 de 4 funcionários</span>
+                          </div>
+                          <nav aria-label="Page navigation">
+                              <ul class="pagination">
+                                  <li class="page-item disabled">
+                                      <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+                                  </li>
+                                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                  <li class="page-item disabled">
+                                      <a class="page-link" href="#">Próxima</a>
+                                  </li>
+                              </ul>
+                          </nav>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Concierge Settings -->
+      <div class="row">
+          <div class="col-md-6 mb-4">
+              <div class="card h-100">
+                  <div class="card-header">
+                      <h5 class="mb-0">Configurações da Portaria</h5>
+                  </div>
+                  <div class="card-body">
+                      <form>
+                          <div class="mb-3">
+                              <label for="visitorPolicy" class="form-label">Política de Visitantes</label>
+                              <select class="form-select" id="visitorPolicy">
+                                  <option value="strict">Restrita (Aprovação obrigatória)</option>
+                                  <option value="moderate" selected>Moderada (Aprovação para não cadastrados)</option>
+                                  <option value="open">Aberta (Sem aprovação prévia)</option>
+                              </select>
+                          </div>
+                          <div class="mb-3">
+                              <label for="deliveryPolicy" class="form-label">Política de Entregas</label>
+                              <select class="form-select" id="deliveryPolicy">
+                                  <option value="direct">Entrega direta ao morador</option>
+                                  <option value="portaria" selected>Recebimento na portaria</option>
+                                  <option value="mixed">Misto (Conforme preferência do morador)</option>
+                              </select>
+                          </div>
+                          <div class="mb-3">
+                              <label for="correspondencePolicy" class="form-label">Política de Correspondências</label>
+                              <select class="form-select" id="correspondencePolicy">
+                                  <option value="boxes">Caixas de correio individuais</option>
+                                  <option value="portaria" selected>Recebimento na portaria</option>
+                                  <option value="mixed">Misto (Conforme tipo de correspondência)</option>
+                              </select>
+                          </div>
+                          <div class="mb-3">
+                              <div class="form-check form-switch">
+                                  <input class="form-check-input" type="checkbox" id="notifyResidents" checked>
+                                  <label class="form-check-label" for="notifyResidents">
+                                      Notificar moradores sobre visitantes
+                                  </label>
+                              </div>
+                          </div>
+                          <div class="mb-3">
+                              <div class="form-check form-switch">
+                                  <input class="form-check-input" type="checkbox" id="notifyDeliveries" checked>
+                                  <label class="form-check-label" for="notifyDeliveries">
+                                      Notificar moradores sobre entregas
+                                  </label>
+                              </div>
+                          </div>
+                          <div class="mb-3">
+                              <div class="form-check form-switch">
+                                  <input class="form-check-input" type="checkbox" id="qrCodeAccess" checked>
+                                  <label class="form-check-label" for="qrCodeAccess">
+                                      Permitir acesso via QR Code
+                                  </label>
+                              </div>
+                          </div>
+                          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                      </form>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="col-md-6 mb-4">
+              <div class="card h-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0">Escala de Trabalho</h5>
+                      <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editScheduleModal">
+                          <i class="bi bi-pencil me-1"></i> Editar
+                      </button>
+                  </div>
+                  <div class="card-body p-0">
+                      <div class="table-responsive">
+                          <table class="table table-hover mb-0">
+                              <thead>
+                                  <tr>
+                                      <th>Turno</th>
+                                      <th>Horário</th>
+                                      <th>Segunda</th>
+                                      <th>Terça</th>
+                                      <th>Quarta</th>
+                                      <th>Quinta</th>
+                                      <th>Sexta</th>
+                                      <th>Sábado</th>
+                                      <th>Domingo</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  <tr>
+                                      <td>Manhã</td>
+                                      <td>8h às 16h</td>
+                                      <td>João P.</td>
+                                      <td>João P.</td>
+                                      <td>João P.</td>
+                                      <td>João P.</td>
+                                      <td>João P.</td>
+                                      <td>-</td>
+                                      <td>-</td>
+                                  </tr>
+                                  <tr>
+                                      <td>Tarde</td>
+                                      <td>16h às 0h</td>
+                                      <td>Maria C.</td>
+                                      <td>Maria C.</td>
+                                      <td>Maria C.</td>
+                                      <td>Maria C.</td>
+                                      <td>Maria C.</td>
+                                      <td>Maria C.</td>
+                                      <td>-</td>
+                                  </tr>
+                                  <tr>
+                                      <td>Noite</td>
+                                      <td>0h às 8h</td>
+                                      <td>Roberto S.</td>
+                                      <td>Roberto S.</td>
+                                      <td>Roberto S.</td>
+                                      <td>Roberto S.</td>
+                                      <td>Roberto S.</td>
+                                      <td>Roberto S.</td>
+                                      <td>Roberto S.</td>
+                                  </tr>
+                                  <tr>
+                                      <td>Fim de Semana</td>
+                                      <td>8h às 20h</td>
+                                      <td>-</td>
+                                      <td>-</td>
+                                      <td>-</td>
+                                      <td>-</td>
+                                      <td>-</td>
+                                      <td>João P.</td>
+                                      <td>João P.</td>
+                                  </tr>
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- New Staff Modal -->
+      <div class="modal fade" id="newStaffModal" tabindex="-1" aria-labelledby="newStaffModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                  <div class="modal-header">
+                      <h5 class="modal-title" id="newStaffModalLabel">Cadastrar Novo Funcionário</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                      <form>
+                          <div class="row mb-3">
+                              <div class="col-md-6">
+                                  <label for="staffFirstName" class="form-label">Nome</label>
+                                  <input type="text" class="form-control" id="staffFirstName" required>
+                              </div>
+                              <div class="col-md-6">
+                                  <label for="staffLastName" class="form-label">Sobrenome</label>
+                                  <input type="text" class="form-control" id="staffLastName" required>
+                              </div>
+                          </div>
+                          <div class="row mb-3">
+                              <div class="col-md-6">
+                                  <label for="staffEmail" class="form-label">Email</label>
+                                  <input type="email" class="form-control" id="staffEmail" required>
+                              </div>
+                              <div class="col-md-6">
+                                  <label for="staffPhone" class="form-label">Telefone</label>
+                                  <input type="tel" class="form-control" id="staffPhone" required>
+                              </div>
+                          </div>
+                          <div class="row mb-3">
+                              <div class="col-md-6">
+                                  <label for="staffCPF" class="form-label">CPF</label>
+                                  <input type="text" class="form-control" id="staffCPF" required>
+                              </div>
+                              <div class="col-md-6">
+                                  <label for="staffBirthdate" class="form-label">Data de Nascimento</label>
+                                  <input type="date" class="form-control" id="staffBirthdate" required>
+                              </div>
+                          </div>
+                          <div class="row mb-3">
+                              <div class="col-md-6">
+                                  <label for="staffPosition" class="form-label">Cargo</label>
+                                  <select class="form-select" id="staffPosition" required>
+                                      <option value="" selected disabled>Selecione o cargo</option>
+                                      <option value="porteiro">Porteiro(a)</option>
+                                      <option value="seguranca">Segurança</option>
+                                      <option value="supervisor">Supervisor(a)</option>
+                                  </select>
+                              </div>
+                              <div class="col-md-6">
+                                  <label for="staffShift" class="form-label">Turno</label>
+                                  <select class="form-select" id="staffShift" required>
+                                      <option value="" selected disabled>Selecione o turno</option>
+                                      <option value="morning">Diurno (8h às 16h)</option>
+                                      <option value="afternoon">Vespertino (16h às 0h)</option>
+                                      <option value="night">Noturno (0h às 8h)</option>
+                                      <option value="weekend">Fim de Semana</option>
+                                  </select>
+                              </div>
+                          </div>
+                          <div class="mb-3">
+                              <label for="staffAddress" class="form-label">Endereço</label>
+                              <input type="text" class="form-control" id="staffAddress">
+                          </div>
+                          <div class="mb-3">
+                              <label for="staffNotes" class="form-label">Observações</label>
+                              <textarea class="form-control" id="staffNotes" rows="3"></textarea>
+                          </div>
+                          <h6 class="mb-3">Acesso ao Sistema</h6>
+                          <div class="row mb-3">
+                              <div class="col-md-6">
+                                  <label for="staffUsername" class="form-label">Nome de Usuário</label>
+                                  <input type="text" class="form-control" id="staffUsername" required>
+                              </div>
+                              <div class="col-md-6">
+                                  <label for="staffPassword" class="form-label">Senha</label>
+                                  <input type="password" class="form-control" id="staffPassword" required>
+                              </div>
+                          </div>
+                          <div class="mb-3">
+                              <label class="form-label">Permissões</label>
+                              <div class="form-check mb-2">
+                                  <input class="form-check-input" type="checkbox" id="permVisitors" checked>
+                                  <label class="form-check-label" for="permVisitors">
+                                      Gerenciar Visitantes
+                                  </label>
+                              </div>
+                              <div class="form-check mb-2">
+                                  <input class="form-check-input" type="checkbox" id="permEntries" checked>
+                                  <label class="form-check-label" for="permEntries">
+                                      Registrar Entradas/Saídas
+                                  </label>
+                              </div>
+                              <div class="form-check mb-2">
+                                  <input class="form-check-input" type="checkbox" id="permCorrespondence" checked>
+                                  <label class="form-check-label" for="permCorrespondence">
+                                      Gerenciar Correspondências
+                                  </label>
+                              </div>
+                              <div class="form-check mb-2">
+                                  <input class="form-check-input" type="checkbox" id="permOccurrences" checked>
+                                  <label class="form-check-label" for="permOccurrences">
+                                      Registrar Ocorrências
+                                  </label>
+                              </div>
+                          </div>
+                      </form>
+                  </div>
+                  <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                      <button type="button" class="btn btn-primary">Salvar</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- View Staff Modal -->
+      <div class="modal fade" id="viewStaffModal" tabindex="-1" aria-labelledby="viewStaffModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                  <div class="modal-header">
+                      <h5 class="modal-title" id="viewStaffModalLabel">Detalhes do Funcionário</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                      <div class="row mb-4">
+                          <div class="col-md-3 text-center">
+                              <div class="user-avatar mx-auto mb-3" style="width: 100px; height: 100px; font-size: 2.5rem;">JP</div>
+                              <h5 class="mb-1">João Pereira</h5>
+                              <span class="badge bg-primary">Porteiro</span>
+                          </div>
+                          <div class="col-md-9">
+                              <div class="row">
+                                  <div class="col-md-6 mb-3">
+                                      <h6 class="text-muted mb-1">Email</h6>
+                                      <p class="mb-0">joao.pereira@email.com</p>
+                                  </div>
+                                  <div class="col-md-6 mb-3">
+                                      <h6 class="text-muted mb-1">Telefone</h6>
+                                      <p class="mb-0">(11) 98765-4321</p>
+                                  </div>
+                                  <div class="col-md-6 mb-3">
+                                      <h6 class="text-muted mb-1">CPF</h6>
+                                      <p class="mb-0">123.456.789-00</p>
+                                  </div>
+                                  <div class="col-md-6 mb-3">
+                                      <h6 class="text-muted mb-1">Data de Nascimento</h6>
+                                      <p class="mb-0">15/05/1985</p>
+                                  </div>
+                                  <div class="col-md-6 mb-3">
+                                      <h6 class="text-muted mb-1">Turno</h6>
+                                      <p class="mb-0">Diurno (8h às 16h)</p>
+                                  </div>
+                                  <div class="col-md-6 mb-3">
+                                      <h6 class="text-muted mb-1">Status</h6>
+                                      <span class="badge bg-success">Ativo</span>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <ul class="nav nav-tabs mb-3" id="staffDetailsTabs" role="tablist">
+                          <li class="nav-item" role="presentation">
+                              <button class="nav-link active" id="shifts-tab" data-bs-toggle="tab" data-bs-target="#shifts" type="button" role="tab" aria-controls="shifts" aria-selected="true">Escalas</button>
+                          </li>
+                          <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activity" type="button" role="tab" aria-controls="activity" aria-selected="false">Atividades</button>
+                          </li>
+                          <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="permissions-tab" data-bs-toggle="tab" data-bs-target="#permissions" type="button" role="tab" aria-controls="permissions" aria-selected="false">Permissões</button>
+                          </li>
+                      </ul>
+                      <div class="tab-content" id="staffDetailsTabsContent">
+                          <div class="tab-pane fade show active" id="shifts" role="tabpanel" aria-labelledby="shifts-tab">
+                              <div class="table-responsive">
+                                  <table class="table table-hover">
+                                      <thead>
+                                          <tr>
+                                              <th>Dia</th>
+                                              <th>Horário</th>
+                                              <th>Status</th>
+                                          </tr>
+                                      </thead>
+                                      <tbody>
+                                          <tr>
+                                              <td>Segunda-feira</td>
+                                              <td>8h às 16h</td>
+                                              <td><span class="badge bg-success">Confirmado</span></td>
+                                          </tr>
+                                          <tr>
+                                              <td>Terça-feira</td>
+                                              <td>8h às 16h</td>
+                                              <td><span class="badge bg-success">Confirmado</span></td>
+                                          </tr>
+                                          <tr>
+                                              <td>Quarta-feira</td>
+                                              <td>8h às 16h</td>
+                                              <td><span class="badge bg-success">Confirmado</span></td>
+                                          </tr>
+                                          <tr>
+                                              <td>Quinta-feira</td>
+                                              <td>8h às 16h</td>
+                                              <td><span class="badge bg-success">Confirmado</span></td>
+                                          </tr>
+                                          <tr>
+                                              <td>Sexta-feira</td>
+                                              <td>8h às 16h</td>
+                                              <td><span class="badge bg-success">Confirmado</span></td>
+                                          </tr>
+                                          <tr>
+                                              <td>Sábado</td>
+                                              <td>8h às 20h</td>
+                                              <td><span class="badge bg-success">Confirmado</span></td>
+                                          </tr>
+                                          <tr>
+                                              <td>Domingo</td>
+                                              <td>8h às 20h</td>
+                                              <td><span class="badge bg-success">Confirmado</span></td>
+                                          </tr>
+                                      </tbody>
+                                  </table>
+                              </div>
+                          </div>
+                          <div class="tab-pane fade" id="activity" role="tabpanel" aria-labelledby="activity-tab">
+                              <div class="list-group">
+                                  <div class="list-group-item">
+                                      <div class="d-flex w-100 justify-content-between">
+                                          <h6 class="mb-1">Login no Sistema</h6>
+                                          <small class="text-muted">Hoje, 08:00</small>
+                                      </div>
+                                      <p class="mb-1">IP: 192.168.1.1 - Navegador: Chrome</p>
+                                  </div>
+                                  <div class="list-group-item">
+                                      <div class="d-flex w-100 justify-content-between">
+                                          <h6 class="mb-1">Registro de Visitante</h6>
+                                          <small class="text-muted">Hoje, 09:30</small>
+                                      </div>
+                                      <p class="mb-1">Visitante: Roberto Alves - Destino: Apto 305 - Bloco A</p>
+                                  </div>
+                                  <div class="list-group-item">
+                                      <div class="d-flex w-100 justify-content-between">
+                                          <h6 class="mb-1">Registro de Ocorrência</h6>
+                                          <small class="text-muted">Hoje, 08:30</small>
+                                      </div>
+                                      <p class="mb-1">Problema no Portão de Entrada</p>
+                                  </div>
+                                  <div class="list-group-item">
+                                      <div class="d-flex w-100 justify-content-between">
+                                          <h6 class="mb-1">Registro de Correspondência</h6>
+                                          <small class="text-muted">Ontem, 14:45</small>
+                                      </div>
+                                      <p class="mb-1">Destinatário: Maria Oliveira - Tipo: Carta</p>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="tab-pane fade" id="permissions" role="tabpanel" aria-labelledby="permissions-tab">
+                              <div class="list-group">
+                                  <div class="list-group-item">
+                                      <div class="d-flex w-100 justify-content-between">
+                                          <h6 class="mb-1">Gerenciar Visitantes</h6>
+                                          <span class="badge bg-success">Permitido</span>
+                                      </div>
+                                      <p class="mb-1">Cadastrar, editar e visualizar visitantes</p>
+                                  </div>
+                                  <div class="list-group-item">
+                                      <div class="d-flex w-100 justify-content-between">
+                                          <h6 class="mb-1">Registrar Entradas/Saídas</h6>
+                                          <span class="badge bg-success">Permitido</span>
+                                      </div>
+                                      <p class="mb-1">Registrar entradas e saídas de moradores e visitantes</p>
+                                  </div>
+                                  <div class="list-group-item">
+                                      <div class="d-flex w-100 justify-content-between">
+                                          <h6 class="mb-1">Gerenciar Correspondências</h6>
+                                          <span class="badge bg-success">Permitido</span>
+                                      </div>
+                                      <p class="mb-1">Registrar e entregar correspondências</p>
+                                  </div>
+                                  <div class="list-group-item">
+                                      <div class="d-flex w-100 justify-content-between">
+                                          <h6 class="mb-1">Registrar Ocorrências</h6>
+                                          <span class="badge bg-success">Permitido</span>
+                                      </div>
+                                      <p class="mb-1">Registrar e gerenciar ocorrências</p>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editStaffModal">Editar</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/scripts.js"></script>
+</body>
+</html>
+

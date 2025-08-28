@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOSTMOZ - Configurações da Portaria</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar Toggle Button (Mobile) -->
+  <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="bi bi-list"></i>
+  </button>
+  
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+      <div class="logo-container">
+          <img src="../assets/img/logo.png" alt="HOSTMOZ Logo" class="img-fluid">
+      </div>
+      <ul class="nav flex-column">
+          <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">
+                  <i class="bi bi-house-door"></i> Dashboard
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="visitantes.html">
+                  <i class="bi bi-people"></i> Visitantes
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="entradas.html">
+                  <i class="bi bi-box-arrow-in-right"></i> Entradas
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="saidas.html">
+                  <i class="bi bi-box-arrow-right"></i> Saídas
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="correspondencias.html">
+                  <i class="bi bi-envelope"></i> Correspondências
+              </a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="ocorrencias.html">
+                  <i class="bi bi-exclamation-triangle"></i> Ocorrências
+              </a>
+          </li>
+      </ul>
+      <div class="sidebar-footer">
+          <a class="nav-link active" href="configuracoes.html">
+              <i class="bi bi-gear"></i> Configurações
+          </a>
+          <a class="nav-link" href="../public/login.html">
+              <i class="bi bi-box-arrow-left"></i> Sair
+          </a>
+      </div>
+  </div>
+  
+  <!-- Mobile Bottom Navbar -->
+  <div class="mobile-navbar">
+      <div class="container">
+          <div class="row text-center">
+              <div class="col">
+                  <a class="nav-link" href="dashboard.html">
+                      <i class="bi bi-house-door"></i>
+                      <span>Dashboard</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="visitantes.html">
+                      <i class="bi bi-people"></i>
+                      <span>Visitantes</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="entradas.html">
+                      <i class="bi bi-box-arrow-in-right"></i>
+                      <span>Entradas</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link" href="ocorrencias.html">
+                      <i class="bi bi-exclamation-triangle"></i>
+                      <span>Ocorrências</span>
+                  </a>
+              </div>
+              <div class="col">
+                  <a class="nav-link active" href="#" id="mobileMore">
+                      <i class="bi bi-three-dots"></i>
+                      <span>Mais</span>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+      <!-- Content Header -->
+      <div class="content-header">
+          <h1 class="h3 mb-0">Configurações da Portaria</h1>
+          <div class="user-dropdown dropdown">
+              <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                  <div class="user-avatar">JP</div>
+                  <div>
+                      <div class="fw-bold">João Pereira</div>
+                      <div class="small text-muted">Porteiro</div>
+                  </div>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                  <li><a class="dropdown-item" href="perfil.html"><i class="bi bi-person me-2"></i> Meu Perfil</a></li>
+                  <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear me-2"></i> Configurações</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="../public/login.html"><i class="bi bi-box-arrow-left me-2"></i> Sair</a></li>
+              </ul>
+          </div>
+      </div>
+      
+      <!-- Settings Content -->
+      <div class="row">
+          <div class="col-md-3 mb-4">
+              <div class="card">
+                  <div class="card-body">
+                      <div class="list-group list-group-flush">
+                          <a href="#" class="list-group-item list-group-item-action active" data-bs-toggle="list" data-bs-target="#general">
+                              <i class="bi bi-gear me-2"></i> Geral
+                          </a>
+                          <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#profile">
+                              <i class="bi bi-person me-2"></i> Perfil
+                          </a>
+                          <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#notifications">
+                              <i class="bi bi-bell me-2"></i> Notificações
+                          </a>
+                          <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#security">
+                              <i class="bi bi-shield-lock me-2"></i> Segurança
+                          </a>
+                          <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#reports">
+                              <i class="bi bi-file-earmark-text me-2"></i> Relatórios
+                          </a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="col-md-9 mb-4">
+              <div class="card">
+                  <div class="card-body">
+                      <div class="tab-content">
+                          <!-- General Settings -->
+                          <div class="tab-pane fade show active" id="general">
+                              <h5 class="card-title mb-4">Configurações Gerais</h5>
+                              <form>
+                                  <div class="mb-3">
+                                      <label for="language" class="form-label">Idioma</label>
+                                      <select class="form-select" id="language">
+                                          <option value="pt-BR" selected>Português (Brasil)</option>
+                                          <option value="en">English</option>
+                                          <option value="es">Español</option>
+                                      </select>
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="timezone" class="form-label">Fuso Horário</label>
+                                      <select class="form-select" id="timezone">
+                                          <option value="America/Sao_Paulo" selected>Brasília (GMT-3)</option>
+                                          <option value="America/Manaus">Manaus (GMT-4)</option>
+                                          <option value="America/Belem">Belém (GMT-3)</option>
+                                      </select>
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="dateFormat" class="form-label">Formato de Data</label>
+                                      <select class="form-select" id="dateFormat">
+                                          <option value="dd/mm/yyyy" selected>DD/MM/AAAA</option>
+                                          <option value="mm/dd/yyyy">MM/DD/AAAA</option>
+                                          <option value="yyyy-mm-dd">AAAA-MM-DD</option>
+                                      </select>
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="timeFormat" class="form-label">Formato de Hora</label>
+                                      <select class="form-select" id="timeFormat">
+                                          <option value="24h" selected>24 horas</option>
+                                          <option value="12h">12 horas (AM/PM)</option>
+                                      </select>
+                                  </div>
+                                  <div class="mb-3">
+                                      <div class="form-check form-switch">
+                                          <input class="form-check-input" type="checkbox" id="darkMode">
+                                          <label class="form-check-label" for="  id="darkMode">
+                                          <label class="form-check-label" for="darkMode">
+                                              Modo Escuro
+                                          </label>
+                                      </div>
+                                  </div>
+                                  <div class="mb-3">
+                                      <div class="form-check form-switch">
+                                          <input class="form-check-input" type="checkbox" id="autoLogout" checked>
+                                          <label class="form-check-label" for="autoLogout">
+                                              Logout automático após inatividade
+                                          </label>
+                                      </div>
+                                  </div>
+                                  <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                              </form>
+                          </div>
+                          
+                          <!-- Profile Settings -->
+                          <div class="tab-pane fade" id="profile">
+                              <h5 class="card-title mb-4">Configurações de Perfil</h5>
+                              <form>
+                                  <div class="mb-4 text-center">
+                                      <div class="user-avatar mx-auto mb-3" style="width: 100px; height: 100px; font-size: 2.5rem;">JP</div>
+                                      <div>
+                                          <button type="button" class="btn btn-sm btn-outline-primary">Alterar Foto</button>
+                                      </div>
+                                  </div>
+                                  <div class="row mb-3">
+                                      <div class="col-md-6">
+                                          <label for="firstName" class="form-label">Nome</label>
+                                          <input type="text" class="form-control" id="firstName" value="João">
+                                      </div>
+                                      <div class="col-md-6">
+                                          <label for="lastName" class="form-label">Sobrenome</label>
+                                          <input type="text" class="form-control" id="lastName" value="Pereira">
+                                      </div>
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="email" class="form-label">Email</label>
+                                      <input type="email" class="form-control" id="email" value="joao.pereira@email.com">
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="phone" class="form-label">Telefone</label>
+                                      <input type="tel" class="form-control" id="phone" value="(11) 98765-4321">
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="position" class="form-label">Cargo</label>
+                                      <input type="text" class="form-control" id="position" value="Porteiro" readonly>
+                                  </div>
+                                  <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                              </form>
+                          </div>
+                          
+                          <!-- Notification Settings -->
+                          <div class="tab-pane fade" id="notifications">
+                              <h5 class="card-title mb-4">Configurações de Notificações</h5>
+                              <form>
+                                  <div class="mb-3">
+                                      <h6 class="text-muted mb-3">Notificações por Email</h6>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="emailVisitors" checked>
+                                          <label class="form-check-label" for="emailVisitors">
+                                              Novos visitantes
+                                          </label>
+                                      </div>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="emailOccurrences" checked>
+                                          <label class="form-check-label" for="emailOccurrences">
+                                              Novas ocorrências
+                                          </label>
+                                      </div>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="emailCorrespondence" checked>
+                                          <label class="form-check-label" for="emailCorrespondence">
+                                              Novas correspondências
+                                          </label>
+                                      </div>
+                                  </div>
+                                  <div class="mb-3">
+                                      <h6 class="text-muted mb-3">Notificações no Sistema</h6>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="systemVisitors" checked>
+                                          <label class="form-check-label" for="systemVisitors">
+                                              Novos visitantes
+                                          </label>
+                                      </div>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="systemOccurrences" checked>
+                                          <label class="form-check-label" for="systemOccurrences">
+                                              Novas ocorrências
+                                          </label>
+                                      </div>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="systemCorrespondence" checked>
+                                          <label class="form-check-label" for="systemCorrespondence">
+                                              Novas correspondências
+                                          </label>
+                                      </div>
+                                  </div>
+                                  <div class="mb-3">
+                                      <h6 class="text-muted mb-3">Resumos</h6>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="dailySummary" checked>
+                                          <label class="form-check-label" for="dailySummary">
+                                              Resumo diário
+                                          </label>
+                                      </div>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="weeklySummary">
+                                          <label class="form-check-label" for="weeklySummary">
+                                              Resumo semanal
+                                          </label>
+                                      </div>
+                                  </div>
+                                  <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                              </form>
+                          </div>
+                          
+                          <!-- Security Settings -->
+                          <div class="tab-pane fade" id="security">
+                              <h5 class="card-title mb-4">Configurações de Segurança</h5>
+                              <form>
+                                  <div class="mb-3">
+                                      <label for="currentPassword" class="form-label">Senha Atual</label>
+                                      <input type="password" class="form-control" id="currentPassword">
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="newPassword" class="form-label">Nova Senha</label>
+                                      <input type="password" class="form-control" id="newPassword">
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="confirmPassword" class="form-label">Confirmar Nova Senha</label>
+                                      <input type="password" class="form-control" id="confirmPassword">
+                                  </div>
+                                  <div class="mb-3">
+                                      <div class="form-check form-switch">
+                                          <input class="form-check-input" type="checkbox" id="twoFactor">
+                                          <label class="form-check-label" for="twoFactor">
+                                              Autenticação de dois fatores
+                                          </label>
+                                      </div>
+                                  </div>
+                                  <div class="mb-3">
+                                      <h6 class="text-muted mb-3">Histórico de Login</h6>
+                                      <div class="list-group">
+                                          <div class="list-group-item">
+                                              <div class="d-flex w-100 justify-content-between">
+                                                  <h6 class="mb-1">Hoje, 08:00</h6>
+                                                  <small class="text-success">Sucesso</small>
+                                              </div>
+                                              <p class="mb-1">IP: 192.168.1.1 - Navegador: Chrome</p>
+                                          </div>
+                                          <div class="list-group-item">
+                                              <div class="d-flex w-100 justify-content-between">
+                                                  <h6 class="mb-1">Ontem, 18:30</h6>
+                                                  <small class="text-success">Sucesso</small>
+                                              </div>
+                                              <p class="mb-1">IP: 192.168.1.1 - Navegador: Chrome</p>
+                                          </div>
+                                          <div class="list-group-item">
+                                              <div class="d-flex w-100 justify-content-between">
+                                                  <h6 class="mb-1">Ontem, 08:15</h6>
+                                                  <small class="text-success">Sucesso</small>
+                                              </div>
+                                              <p class="mb-1">IP: 192.168.1.1 - Navegador: Chrome</p>
+                                          </div>
+                                      </div>
+                                  </div>
+                                  <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                              </form>
+                          </div>
+                          
+                          <!-- Reports Settings -->
+                          <div class="tab-pane fade" id="reports">
+                              <h5 class="card-title mb-4">Configurações de Relatórios</h5>
+                              <form>
+                                  <div class="mb-3">
+                                      <label for="defaultReportPeriod" class="form-label">Período Padrão</label>
+                                      <select class="form-select" id="defaultReportPeriod">
+                                          <option value="today">Hoje</option>
+                                          <option value="yesterday">Ontem</option>
+                                          <option value="week" selected>Esta Semana</option>
+                                          <option value="month">Este Mês</option>
+                                          <option value="custom">Personalizado</option>
+                                      </select>
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="defaultReportFormat" class="form-label">Formato Padrão</label>
+                                      <select class="form-select" id="defaultReportFormat">
+                                          <option value="pdf" selected>PDF</option>
+                                          <option value="excel">Excel</option>
+                                          <option value="csv">CSV</option>
+                                      </select>
+                                  </div>
+                                  <div class="mb-3">
+                                      <h6 class="text-muted mb-3">Relatórios Automáticos</h6>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="autoVisitorsReport" checked>
+                                          <label class="form-check-label" for="autoVisitorsReport">
+                                              Relatório de Visitantes (Semanal)
+                                          </label>
+                                      </div>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="autoOccurrencesReport" checked>
+                                          <label class="form-check-label" for="autoOccurrencesReport">
+                                              Relatório de Ocorrências (Semanal)
+                                          </label>
+                                      </div>
+                                      <div class="form-check mb-2">
+                                          <input class="form-check-input" type="checkbox" id="autoCorrespondenceReport">
+                                          <label class="form-check-label" for="autoCorrespondenceReport">
+                                              Relatório de Correspondências (Semanal)
+                                          </label>
+                                      </div>
+                                  </div>
+                                  <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                              </form>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/scripts.js"></script>
+</body>
+</html>
+

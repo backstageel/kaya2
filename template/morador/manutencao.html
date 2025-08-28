@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOSTMOZ - Manutenção</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+    </button>
+    
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <img src="../assets/img/logo.png" alt="HOSTMOZ Logo" class="img-fluid">
+        </div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="dashboard.html">
+                    <i class="bi bi-house-door"></i> Início
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="contas.html">
+                    <i class="bi bi-wallet2"></i> Minhas Contas
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="notificacoes.html">
+                    <i class="bi bi-bell"></i> Notificações
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="reservas.html">
+                    <i class="bi bi-calendar-check"></i> Reservas
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="manutencao.html">
+                    <i class="bi bi-tools"></i> Manutenção
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="documentos.html">
+                    <i class="bi bi-file-earmark-text"></i> Documentos
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="comunicacao.html">
+                    <i class="bi bi-chat-dots"></i> Comunicação
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a class="nav-link" href="configuracoes.html">
+                <i class="bi bi-gear"></i> Configurações
+            </a>
+            <a class="nav-link" href="../public/login.html">
+                <i class="bi bi-box-arrow-left"></i> Sair
+            </a>
+        </div>
+    </div>
+    
+    <!-- Mobile Bottom Navbar -->
+    <div class="mobile-navbar">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="bi bi-house-door"></i>
+                        <span>Início</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="nav-link" href="contas.html">
+                        <i class="bi bi-wallet2"></i>
+                        <span>Contas</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="nav-link" href="notificacoes.html">
+                        <i class="bi bi-bell"></i>
+                        <span>Avisos</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="nav-link" href="reservas.html">
+                        <i class="bi bi-calendar-check"></i>
+                        <span>Reservas</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="nav-link active" href="#" id="mobileMore">
+                        <i class="bi bi-three-dots"></i>
+                        <span>Mais</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Content Header -->
+        <div class="content-header">
+            <h1 class="h3 mb-0">Solicitações de Manutenção</h1>
+            <div class="user-dropdown dropdown">
+                <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="user-avatar">JD</div>
+                    <div>
+                        <div class="fw-bold">João da Silva</div>
+                        <div class="small text-muted">Apto 101 - Bloco A</div>
+                    </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                    <li><a class="dropdown-item" href="perfil.html"><i class="bi bi-person me-2"></i> Meu Perfil</a></li>
+                    <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear me-2"></i> Configurações</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="../public/login.html"><i class="bi bi-box-arrow-left me-2"></i> Sair</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Maintenance Content -->
+        <div class="row">
+            <!-- Maintenance Requests List -->
+            <div class="col-lg-8 mb-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Minhas Solicitações</h5>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-filter me-1"></i> Filtrar
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="filterDropdown">
+                                <li><a class="dropdown-item" href="#">Todas</a></li>
+                                <li><a class="dropdown-item" href="#">Abertas</a></li>
+                                <li><a class="dropdown-item" href="#">Em Andamento</a></li>
+                                <li><a class="dropdown-item" href="#">Concluídas</a></li>
+                                <li><a class="dropdown-item" href="#">Canceladas</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">Vazamento no Banheiro</h6>
+                                        <p class="mb-2 text-muted">Há um vazamento no banheiro social, próximo à base do vaso sanitário. A água está se acumulando no piso e já está começando a infiltrar na parede.</p>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge bg-warning me-2">Em Andamento</span>
+                                            <small class="text-muted">Aberto em 12/03/2023</small>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#detailsModal">
+                                                <i class="bi bi-eye me-1"></i> Detalhes
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">
+                                                <i class="bi bi-x-circle me-1"></i> Cancelar
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-primary mb-2">Hidráulica</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">Problema na Fechadura</h6>
+                                        <p class="mb-2 text-muted">A fechadura da porta de entrada está com dificuldade para abrir e fechar. Às vezes é necessário forçar muito a chave.</p>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge bg-info me-2">Aberta</span>
+                                            <small class="text-muted">Aberto em 05/03/2023</small>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#detailsModal">
+                                                <i class="bi bi-eye me-1"></i> Detalhes
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">
+                                                <i class="bi bi-x-circle me-1"></i> Cancelar
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-primary mb-2">Serralheria</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">Lâmpada Queimada no Corredor</h6>
+                                        <p class="mb-2 text-muted">A lâmpada do corredor do 10º andar, próximo ao elevador, está queimada.</p>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge bg-success me-2">Concluída</span>
+                                            <small class="text-muted">Aberto em 28/02/2023</small>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#detailsModal">
+                                                <i class="bi bi-eye me-1"></i> Detalhes
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-primary mb-2">Elétrica</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">Ar Condicionado com Ruído</h6>
+                                        <p class="mb-2 text-muted">O ar condicionado da sala está fazendo um ruído estranho quando ligado na função de refrigeração.</p>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge bg-danger me-2">Cancelada</span>
+                                            <small class="text-muted">Aberto em 15/02/2023</small>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#detailsModal">
+                                                <i class="bi bi-eye me-1"></i> Detalhes
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-primary mb-2">Refrigeração</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <nav aria-label="Paginação de solicitações">
+                            <ul class="pagination justify-content-center mb-0">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Próxima</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- New Maintenance Request Form -->
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">Nova Solicitação</h5>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="mb-3">
+                                <label for="maintenance-type" class="form-label">Tipo de Manutenção</label>
+                                <select class="form-select" id="maintenance-type" required>
+                                    <option value="" selected disabled>Selecione o tipo</option>
+                                    <option value="hydraulic">Hidráulica</option>
+                                    <option value="electrical">Elétrica</option>
+                                    <option value="structural">Estrutural</option>
+                                    <option value="appliance">Eletrodomésticos</option>
+                                    <option value="refrigeration">Refrigeração</option>
+                                    <option value="locksmith">Serralheria</option>
+                                    <option value="other">Outros</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="maintenance-title" class="form-label">Título</label>
+                                <input type="text" class="form-control" id="maintenance-title" placeholder="Descreva o problema brevemente" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="maintenance-description" class="form-label">Descrição</label>
+                                <textarea class="form-control" id="maintenance-description" rows="4" placeholder="Descreva o problema detalhadamente" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="maintenance-location" class="form-label">Localização</label>
+                                <input type="text" class="form-control" id="maintenance-location" placeholder="Ex: Banheiro social, Cozinha, etc." required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="maintenance-priority" class="form-label">Prioridade</label>
+                                <select class="form-select" id="maintenance-priority" required>
+                                    <option value="low">Baixa</option>
+                                    <option value="medium" selected>Média</option>
+                                    <option value="high">Alta</option>
+                                    <option value="urgent">Urgente</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="maintenance-photos" class="form-label">Fotos (opcional)</label>
+                                <input type="file" class="form-control" id="maintenance-photos" multiple>
+                                <div class="form-text">Você pode enviar até 3 fotos (máx. 5MB cada).</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="maintenance-availability" class="form-label">Disponibilidade para Visita</label>
+                                <input type="text" class="form-control" id="maintenance-availability" placeholder="Ex: Segunda a sexta, das 9h às 18h">
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Enviar Solicitação</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Maintenance Tips -->
+            <div class="col-12 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Dicas de Manutenção</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="bi bi-lightbulb text-primary fs-4 me-3"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Verifique o básico primeiro</h6>
+                                        <p class="mb-0">Antes de solicitar manutenção, verifique se o problema não é simples, como um disjuntor desarmado ou um registro fechado.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="bi bi-camera text-primary fs-4 me-3"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Envie fotos do problema</h6>
+                                        <p class="mb-0">Fotos ajudam a equipe de manutenção a identificar o problema mais rapidamente e trazer as ferramentas adequadas.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="bi bi-exclamation-triangle text-primary fs-4 me-3"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Emergências</h6>
+                                        <p class="mb-0">Em caso de emergência (vazamentos graves, curto-circuito), entre em contato diretamente com a portaria pelo telefone (11) 1234-5678.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="bi bi-calendar-check text-primary fs-4 me-3"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Acompanhamento</h6>
+                                        <p class="mb-0">Você receberá notificações sobre o status da sua solicitação. Mantenha seus dados de contato atualizados.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Maintenance Details Modal -->
+        <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="detailsModalLabel">Detalhes da Solicitação</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6>Informações da Solicitação</h6>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Número:</span>
+                                        <span class="fw-bold">#12345</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Tipo:</span>
+                                        <span>Hidráulica</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Status:</span>
+                                        <span class="badge bg-warning">Em Andamento</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Data de Abertura:</span>
+                                        <span>12/03/2023</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Prioridade:</span>
+                                        <span>Média</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Detalhes do Atendimento</h6>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Técnico Responsável:</span>
+                                        <span>Carlos Oliveira</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Data da Visita:</span>
+                                        <span>15/03/2023</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Horário:</span>
+                                        <span>14:00 - 16:00</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between px-0">
+                                        <span class="text-muted">Previsão de Conclusão:</span>
+                                        <span>17/03/2023</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Descrição</h6>
+                            <p>Há um vazamento no banheiro social, próximo à base do vaso sanitário. A água está se acumulando no piso e já está começando a infiltrar na parede.</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Localização</h6>
+                            <p>Banheiro social</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Fotos</h6>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <img src="../assets/img/maintenance1.jpg" alt="Foto do problema" class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <img src="../assets/img/maintenance2.jpg" alt="Foto do problema" class="img-fluid rounded">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Histórico de Atualizações</h6>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-date">15/03/2023 - 14:30</div>
+                                    <div class="timeline-content">
+                                        <p class="mb-0"><strong>Técnico Carlos Oliveira:</strong> Realizada a primeira visita. Identificado vazamento na conexão do vaso sanitário. Necessário substituir a vedação e o anel de cera. Agendado retorno para amanhã com as peças.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-date">12/03/2023 - 10:15</div>
+                                    <div class="timeline-content">
+                                        <p class="mb-0"><strong>Administração:</strong> Solicitação recebida e encaminhada para o setor de manutenção. Agendada visita técnica para 15/03/2023.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-date">12/03/2023 - 09:30</div>
+                                    <div class="timeline-content">
+                                        <p class="mb-0"><strong>João da Silva:</strong> Solicitação aberta.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h6>Adicionar Comentário</h6>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="3" placeholder="Digite seu comentário..."></textarea>
+                            </div>
+                            <div class="text-end">
+                                <button type="button" class="btn btn-primary">Enviar Comentário</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cancel Maintenance Modal -->
+        <div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="cancelModalLabel">Cancelar Solicitação</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Tem certeza que deseja cancelar esta solicitação de manutenção?</p>
+                        <div class="mb-3">
+                            <label for="cancel-reason" class="form-label">Motivo do Cancelamento</label>
+                            <select class="form-select" id="cancel-reason">
+                                <option value="">Selecione um motivo</option>
+                                <option value="resolved">Problema resolvido</option>
+                                <option value="duplicate">Solicitação duplicada</option>
+                                <option value="mistake">Aberta por engano</option>
+                                <option value="other">Outro motivo</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cancel-comments" class="form-label">Comentários Adicionais</label>
+                            <textarea class="form-control" id="cancel-comments" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar</button>
+                        <button type="button" class="btn btn-danger">Confirmar Cancelamento</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/scripts.js"></script>
+</body>
+</html>
+

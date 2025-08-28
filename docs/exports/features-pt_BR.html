@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Folheto de Funcionalidades - Kaya-Gestão de Condominios">
+  <title>Kaya-Gestão de Condominios — Funcionalidades do Produto</title>
+  <style>
+    :root {
+      --brand: #0d6efd;
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #e5e7eb;
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-mark {
+      width: 42px; height: 42px;
+      border-radius: 8px;
+      background: var(--brand);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .doc-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 28px; margin: 0 0 8px 0;
+    }
+    h2 {
+      font-size: 18px; margin: 22px 0 8px 0; color: var(--brand);
+    }
+    p, li { font-size: 14px; }
+    ul { margin: 8px 0 16px 20px; }
+    .section { margin-bottom: 14px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 18px 4px;
+      margin: 14px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .muted { color: var(--muted); }
+    .brand-logo { height: 42px; width: auto; border-radius: 6px; display: block; }
+
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      .container { padding: 0; }
+      header { border-bottom-color: #cccccc; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 10px; color: var(--muted); }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="../Hostmoz.png" alt="Hostmoz, Lda — Logotipo" class="brand-logo">
+        <div>
+          <div class="brand-name">Kaya-Gestão de Condominios</div>
+          <div class="muted">Documento de Funcionalidades • Hostmoz, Lda</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Documento:</strong> Funcionalidades do Produto</div>
+        <div><strong>Atualizado em:</strong> 2025-08-28</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <h1>Funcionalidades do Produto</h1>
+        <p class="muted">Resumo das capacidades principais do sistema Kaya-Gestão de Condominios.</p>
+      </section>
+
+      <section class="card">
+        <h2>Dashboard</h2>
+        <ul>
+          <li>KPIs diários: entradas, saídas, visitas ativas, encomendas pendentes, ocorrências abertas</li>
+          <li>Ações rápidas e atividade recente</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Gestão de Portaria / Visitas (Entradas/Saídas)</h2>
+        <ul>
+          <li>Criar e gerir visitas vinculadas a moradores/unidades (anfitrião)</li>
+          <li>Check-in (Entrada) com data/hora, portão, porteiro, placa do veículo (opcional)</li>
+          <li>Check-out (Saída) com controle de devolução de crachá/passe</li>
+          <li>Atribuição e ciclo de vida de crachás/passes</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Visitantes (Cadastro de Visitantes)</h2>
+        <ul>
+          <li>Cadastro e edição de visitantes (nome, documento, telefone, empresa, foto)</li>
+          <li>Pesquisa, filtros e paginação</li>
+          <li>Gestão de status (ativo/bloqueado)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Correspondências (Correio/Encomendas)</h2>
+        <ul>
+          <li>Registro de encomendas recebidas (tipo, transportadora, rastreio, destinatário)</li>
+          <li>Etiquetagem, armazenamento e fluxo de retirada</li>
+          <li>Confirmação de entrega com comprovante (assinatura/foto)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Ocorrências (Incidentes)</h2>
+        <ul>
+          <li>Registro de ocorrências com tipo, severidade, descrição e anexos</li>
+          <li>Associação a unidade, morador ou visita</li>
+          <li>Acompanhamento de status até a resolução</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Gestão de Moradores</h2>
+        <ul>
+          <li>Cadastro de moradores e unidades (bloco, fração, contatos)</li>
+          <li>Associação de dependentes/veículos</li>
+          <li>Histórico de visitas e correspondências do morador</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Financeiro do Condomínio</h2>
+        <ul>
+          <li>Gestão de quotas/mensalidades/taxas por unidade e morador</li>
+          <li>Emissão e controle de pagamentos</li>
+          <li><strong>Pagamentos automatizados via Referências Bancárias, M‑Pesa e outras carteiras eletrônicas (e-wallets)</strong></li>
+          <li>Recibos e conciliação básica</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Reservas de Espaços Comuns</h2>
+        <ul>
+          <li>Catálogo de espaços (salão, churrasqueira, quadra, etc.)</li>
+          <li>Regras de uso, disponibilidade e conflitos</li>
+          <li>Solicitação, aprovação e calendário de reservas</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Manutenções</h2>
+        <ul>
+          <li>Abertura de pedidos de manutenção (corretiva/preventiva)</li>
+          <li>Priorização, atribuição e acompanhamento</li>
+          <li>Histórico e anexos</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Gestão de Documentos</h2>
+        <ul>
+          <li>Publicação e armazenamento de documentos do condomínio (regulamentos, atas, comunicados)</li>
+          <li>Controle de acesso por perfil (Admin, Porteiro, Morador)</li>
+          <li>Versões e validade (opcional)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Comunicados e Notificações</h2>
+        <ul>
+          <li>Comunicados gerais e direcionados (por bloco/unidade)</li>
+          <li>Notificações in-app/e-mail (SMS/WhatsApp opcional por ambiente)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Usuários e Controlo de Acesso</h2>
+        <ul>
+          <li>Autenticação (login, registro, redefinição de senha, verificação de e-mail)</li>
+          <li>Perfis e papéis: Admin, Porteiro, Morador</li>
+          <li>Gestão de perfil</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Pesquisa e Filtros</h2>
+        <ul>
+          <li>Pesquisa rápida em registros principais (visitantes, encomendas, ocorrências, moradores)</li>
+          <li>Filtros estruturados e ordenação</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Auditoria e Registos</h2>
+        <ul>
+          <li>Trilha de atividades para check-in/out, entrega de encomendas e alterações de ocorrências</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Ficheiros e Media</h2>
+        <ul>
+          <li>Upload seguro e armazenamento de fotos e comprovantes</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Internacionalização e Acessibilidade</h2>
+        <ul>
+          <li>Linguagem base pt-BR com estrutura pronta para i18n</li>
+          <li>Padrões de UI acessíveis e compatíveis com Bootstrap</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Desempenho e Fiabilidade</h2>
+        <ul>
+          <li>Paginação, cache de agregações do dashboard e tarefas em fila</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>API (Extensibilidade)</h2>
+        <ul>
+          <li>Endpoints REST para módulos principais com acesso por token (futuro)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Integrações & Pagamentos</h2>
+        <ul>
+          <li><strong>Pagamentos automatizados via Referências Bancárias, M‑Pesa e outras e-wallets</strong></li>
+          <li>Motores de busca (Meilisearch/Typesense), brokers de mensagens e object storage (opcionais por ambiente)</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2025 Hostmoz, Lda</div>
+    </footer>
+  </div>
+</body>
+</html>
